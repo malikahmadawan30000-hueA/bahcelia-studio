@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#18382d">
+  <meta name="description" content="Bahcelia Studio — Where Nature Meets Design. Discover beautiful plants, planters and thoughtful plant care.">
+  <title>Bahcelia Studio | Where Nature Meets Design</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <section class="garden-intro" id="gardenIntro" aria-label="Welcome to Bahcelia Studio">
+    <div class="intro-garden"></div>
+
+    <div class="intro-welcome" id="introWelcome">
+      <img src="assets/bahcelia-logo.png" alt="Bahcelia Studio" class="intro-logo">
+      <p class="eyebrow">A WORLD OF NATURAL BEAUTY</p>
+      <h1>Where Nature<br>Meets Design.</h1>
+      <p class="intro-description">Step into a greener, more beautiful way of living.</p>
+      <button class="enter-button" id="enterGarden">
+        Enter the Garden <span aria-hidden="true">→</span>
+      </button>
+      <button class="skip-intro" id="skipIntro">Skip introduction</button>
+    </div>
+
+    <div class="gate-panel gate-left" aria-hidden="true"></div>
+    <div class="gate-panel gate-right" aria-hidden="true"></div>
+    <div class="intro-vignette" aria-hidden="true"></div>
+  </section>
+
+  <div class="site-content" id="siteContent">
+    <div class="announcement-bar">
+      <p>Bring a little more nature into your everyday life.</p>
+    </div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#home" class="brand" aria-label="Bahcelia Studio home">
+          <img src="assets/bahcelia-logo.png" alt="Bahcelia Studio logo">
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+          <a href="#home">Home</a>
+          <a href="#shop">Shop</a>
+          <a href="#categories">Collections</a>
+          <a href="#story">Our Story</a>
+          <a href="#plant-care">Plant Care</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="login.html" class="header-link">Sign In</a>
+          <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+            Cart 🛒 <span id="cartCount">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section" id="home">
+        <div class="hero-shade"></div>
+        <div class="hero-content reveal">
+          <p class="eyebrow light-eyebrow">THE ART OF LIVING WITH PLANTS</p>
+          <h1>Make room<br>for <em>nature.</em></h1>
+          <p class="hero-description">
+            Thoughtfully selected plants and timeless botanical pieces
+            to make every corner feel more alive.
+          </p>
+          <div class="hero-buttons">
+            <a href="#shop" class="button button-light">Explore the collection</a>
+            <a href="#story" class="text-link light-link">Discover our story <span>→</span></a>
+          </div>
+        </div>
+        <div class="hero-caption">
+          <span>01 / 04</span>
+          <span>Nature, thoughtfully curated.</span>
+        </div>
+      </section>
+
+      <section class="welcome-section section-padding">
+        <div class="welcome-image reveal">
+          <img src="assets/Sunlit Modern Indoor Garden.png" alt="Sunlit indoor botanical garden">
+          <div class="image-note">A calmer kind of everyday.</div>
+        </div>
+
+        <div class="welcome-copy reveal">
+          <p class="eyebrow">WELCOME TO BAHCELIA</p>
+          <h2>A little green<br>changes <em>everything.</em></h2>
+          <p>
+            We believe plants do more than decorate a space.
+            They bring warmth, balance and a sense of connection
+            to the natural world.
+          </p>
+          <p>
+            Discover a carefully curated world of greenery,
+            beautiful planters and simple ways to grow.
+          </p>
+          <a href="#categories" class="text-link">Explore our world <span>→</span></a>
+        </div>
+      </section>
+
+      <section class="categories-section section-padding" id="categories">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">FIND YOUR GREEN</p>
+            <h2>Explore our <em>collections.</em></h2>
+          </div>
+          <a href="#shop" class="text-link">View all collections <span>→</span></a>
+        </div>
+
+        <div class="category-grid">
+          <a href="shop.html?category=indoor" class="category-card reveal">
+            <img src="assets/indoor-plants.png" alt="Indoor plants collection">
+            <span class="category-overlay"></span>
+            <span class="category-info"><small>01 / COLLECTION</small><strong>Indoor Plants</strong><span>Explore collection →</span></span>
+          </a>
+
+          <a href="shop.html?category=outdoor" class="category-card reveal">
+            <img src="assets/Sunlit Modern Indoor Garden.png" alt="Garden and outdoor greenery">
+            <span class="category-overlay"></span>
+            <span class="category-info"><small>02 / COLLECTION</small><strong>Garden Living</strong><span>Explore collection →</span></span>
+          </a>
+
+          <a href="shop.html?category=greenhouse" class="category-card reveal">
+            <img src="assets/Luxury Botanical Greenhouse.png" alt="Luxury botanical greenhouse">
+            <span class="category-overlay"></span>
+            <span class="category-info"><small>03 / COLLECTION</small><strong>Botanical Spaces</strong><span>Explore collection →</span></span>
+          </a>
+
+          <a href="shop.html?category=essentials" class="category-card reveal">
+            <img src="assets/gardening.png" alt="Gardening essentials">
+            <span class="category-overlay"></span>
+            <span class="category-info"><small>04 / COLLECTION</small><strong>Plant Essentials</strong><span>Explore collection →</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="shop-section section-padding" id="shop">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">THE BAHCELIA EDIT</p>
+            <h2>Green favourites.</h2>
+          </div>
+          <a href="shop.html" class="text-link">Shop all plants <span>→</span></a>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card reveal">
+            <a href="product.html" class="product-image">
+              <img src="assets/Monstera in Soft Sunlight.png" alt="Monstera plant in soft sunlight">
+              <span class="product-tag">BOTANICAL FAVOURITE</span>
+            </a>
+            <div class="product-details">
+              <div><h3>Monstera Deliciosa</h3><p>Indoor plant · Easy care</p></div>
+              <span class="product-price">Rs. 3,500</span>
+            </div>
+            <button class="add-cart-button" data-product="Monstera Deliciosa" data-price="3500">Add to Cart +</button>
+          </article>
+
+          <article class="product-card reveal">
+            <a href="product.html" class="product-image">
+              <img src="assets/indoor-plants.png" alt="Beautiful indoor plant">
+              <span class="product-tag">GREEN LIVING</span>
+            </a>
+            <div class="product-details">
+              <div><h3>Indoor Green Collection</h3><p>Curated greenery</p></div>
+              <span class="product-price">Rs. 2,800</span>
+            </div>
+            <button class="add-cart-button" data-product="Indoor Green Collection" data-price="2800">Add to Cart +</button>
+          </article>
+
+          <article class="product-card reveal">
+            <a href="product.html" class="product-image">
+              <img src="assets/Sunlit Indoor Botanical Display.png" alt="Botanical plant display">
+              <span class="product-tag">STUDIO PICK</span>
+            </a>
+            <div class="product-details">
+              <div><h3>Botanical Display</h3><p>Natural home styling</p></div>
+              <span class="product-price">Rs. 4,200</span>
+            </div>
+            <button class="add-cart-button" data-product="Botanical Display" data-price="4200">Add to Cart +</button>
+          </article>
+        </div>
+        <p class="demo-note">Product names and prices are sample display content for now.</p>
+      </section>
+
+      <section class="story-section" id="story">
+        <div class="story-photo"></div>
+        <div class="story-content reveal">
+          <p class="eyebrow light-eyebrow">OUR PHILOSOPHY</p>
+          <h2>Rooted in nature.<br>Made for <em>living.</em></h2>
+          <p>
+            Bahcelia Studio brings together a love for plants
+            and an appreciation for thoughtful design.
+            Our world is about creating spaces that feel
+            peaceful, personal and full of life.
+          </p>
+          <a href="about.html" class="button button-light">More about Bahcelia</a>
+        </div>
+      </section>
+
+      <section class="care-section section-padding" id="plant-care">
+        <div class="care-copy reveal">
+          <p class="eyebrow">GROW WITH CONFIDENCE</p>
+          <h2>Every plant has<br>a story to <em>grow.</em></h2>
+          <p>
+            New to plant care or growing your own indoor jungle?
+            Find simple guidance to help your plants thrive.
+          </p>
+          <a href="plant-care.html" class="text-link">Visit the plant care journal <span>→</span></a>
+        </div>
+        <div class="care-image reveal">
+          <img src="assets/plant-care.png" alt="Plant care and gardening">
+        </div>
+      </section>
+
+      <section class="newsletter-section" id="contact">
+        <div class="newsletter-inner reveal">
+          <p class="eyebrow light-eyebrow">A NOTE FROM NATURE</p>
+          <h2>Let's grow <em>together.</em></h2>
+          <p>Join us for plant inspiration, care notes and studio updates.</p>
+          <form id="newsletterForm" class="newsletter-form">
+            <label class="sr-only" for="newsletterEmail">Your email address</label>
+            <input type="email" id="newsletterEmail" placeholder="Your email address" required>
+            <button type="submit">Join the garden →</button>
+          </form>
+          <p class="newsletter-message" id="newsletterMessage" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <img src="assets/bahcelia-logo.png" alt="Bahcelia Studio">
+          <p>Where Nature Meets Design.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Explore</h3>
+          <a href="#shop">Shop</a>
+          <a href="#categories">Collections</a>
+          <a href="about.html">Our Story</a>
+        </div>
+        <div class="footer-column">
+          <h3>Discover</h3>
+          <a href="plant-care.html">Plant Care</a>
+          <a href="contact.html">Contact</a>
+          <a href="faq.html">FAQs</a>
+        </div>
+        <div class="footer-column">
+          <h3>Your account</h3>
+          <a href="login.html">Sign In</a>
+          <a href="cart.html">Shopping Cart</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> Bahcelia Studio. All rights reserved.</span>
+        <span>Made with a love for nature.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

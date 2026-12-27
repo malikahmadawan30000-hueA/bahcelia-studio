@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BAHCELIA STUDIO | Create Account</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/register.css">
+    <script src="js/register.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <header class="top-header">
+
+        <a href="index.html" class="brand-logo">
+
+            <span class="brand-icon">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M24 40V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M24 28C12 29 8 20 10 10C20 10 27 15 24 28Z" fill="#A8B5A0"/>
+                    <path d="M24 23C24 12 31 7 41 8C42 19 35 26 24 23Z" fill="#244B3C"/>
+                    <path d="M24 39C17 35 13 34 9 35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </span>
+
+            <span class="brand-name">
+                BAHCELIA
+                <small>STUDIO</small>
+            </span>
+
+        </a>
+
+        <a href="index.html" class="back-link">
+            <span>←</span> Back to Home
+        </a>
+
+    </header>
+
+
+    <main class="register-container">
+
+        <!-- Gardening Side Section -->
+        <section class="garden-panel">
+
+            <div class="garden-content">
+
+                <span class="eyebrow">GROW SOMETHING BEAUTIFUL</span>
+
+                <h1>Bring Nature<br>Into Your Life.</h1>
+
+                <p>
+                    Discover beautiful plants, create peaceful spaces
+                    and let your gardening journey begin with us.
+                </p>
+
+                <div class="garden-divider"></div>
+
+                <span class="garden-tagline">
+                    Where Nature Meets Design.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Registration Form -->
+        <section class="form-panel">
+
+            <div class="form-wrapper">
+
+                <div class="form-heading">
+
+                    <span class="eyebrow">WELCOME TO BAHCELIA</span>
+
+                    <h2>Create Account</h2>
+
+                    <p>
+                        Join our botanical community and start your journey.
+                    </p>
+
+                </div>
+
+
+                <form id="registerForm" novalidate>
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter your full name"
+                            maxlength="20"
+                            autocomplete="name"
+                        >
+
+                        <small class="error-message" id="nameError"></small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="example@gmail.com"
+                            maxlength="23"
+                            autocomplete="email"
+                        >
+
+                        <small class="error-message" id="emailError"></small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+
+                        <div class="phone-group">
+
+                            <select id="countryCode" aria-label="Country code">
+                                <option value="+92">+92 (PK)</option>
+                                <option value="+1">+1 (US)</option>
+                                <option value="+44">+44 (UK)</option>
+                                <option value="+971">+971 (UAE)</option>
+                                <option value="+91">+91 (IN)</option>
+                            </select>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                placeholder="3001234567"
+                                maxlength="10"
+                                inputmode="numeric"
+                                autocomplete="tel-national"
+                            >
+
+                        </div>
+
+                        <small class="field-hint">
+                            Enter exactly 10 digits after country code.
+                        </small>
+
+                        <small class="error-message" id="phoneError"></small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+
+                        <textarea
+                            id="address"
+                            placeholder="Enter your address"
+                            minlength="5"
+                            maxlength="55"
+                            rows="3"
+                            autocomplete="street-address"
+                        ></textarea>
+
+                        <div class="address-info">
+                            <small>Minimum 5, maximum 55 characters</small>
+                            <small id="addressCounter">0/55</small>
+                        </div>
+
+                        <small class="error-message" id="addressError"></small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Create a password"
+                                minlength="8"
+                                maxlength="12"
+                                autocomplete="new-password"
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="password"
+                            >Show</button>
+
+                        </div>
+
+                        <div class="password-checklist">
+                            <p id="lengthCheck">✕ 8–12 characters</p>
+                            <p id="lowerCheck">✕ One lowercase letter</p>
+                            <p id="upperCheck">✕ One uppercase letter</p>
+                            <p id="numberCheck">✕ One number</p>
+                            <p id="specialCheck">✕ One special character</p>
+                        </div>
+
+                        <small class="error-message" id="passwordError"></small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Confirm your password"
+                                maxlength="12"
+                                autocomplete="new-password"
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="confirmPassword"
+                            >Show</button>
+
+                        </div>
+
+                        <small class="error-message" id="confirmError"></small>
+                    </div>
+
+
+                    <button type="submit" class="register-button">
+                        Create My Account
+                    </button>
+
+                    <p id="formStatus" class="form-status" role="status"></p>
+
+                </form>
+
+
+                <p class="login-text">
+                    Already have an account?
+                    <a href="login.html">Log in</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
