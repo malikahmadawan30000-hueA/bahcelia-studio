@@ -1,147 +1,220 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+
     const sb = window.bahceliaSupabase;
 
     const form = document.getElementById("loginForm");
     const email = document.getElementById("loginEmail");
     const password = document.getElementById("loginPassword");
+
     const emailError = document.getElementById("emailError");
     const passwordError = document.getElementById("passwordError");
+
     const status = document.getElementById("loginStatus");
-    const button = document.getElementById("loginButton");
-    const buttonText = document.getElementById("loginButtonText");
-    const toggle = document.getElementById("togglePassword");
-    const forgot = document.getElementById("forgotPassword");
 
-    if (!sb || !form) return;
+    const loginButton = document.getElementById("loginButton");
+    const loginButtonText = document.getElementById("loginButtonText");
 
+    const togglePassword = document.getElementById("togglePassword");
+
+    if (!sb || !form || !email || !password) {
+        console.error("Supabase or login form unavailable.");
+        return;
+    }
+
+    let isLoading = false;
+
+    // Show status message
     function showStatus(message, type = "error") {
         status.textContent = message;
         status.className = `form-status ${type}`;
         status.hidden = false;
     }
 
+    // Clear status message
     function clearStatus() {
         status.textContent = "";
         status.hidden = true;
     }
 
+    // Clear individual errors
+    function clearErrors() {
+        emailError.textContent = "";
+        passwordError.textContent = "";
+
+        email.classList.remove("invalid");
+        password.classList.remove("invalid");
+    }
+
+    // Validate email
     function validateEmail() {
-        const value = email.value.trim();
+
+        const value = email.value.trim().toLowerCase();
+
         const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        if (!value || value.length > 45 || !pattern.test(value)) {
+        if (!value || value.length > 254 || !pattern.test(value)) {
+
             email.classList.add("invalid");
-            emailError.textContent = "Enter a valid email address (maximum 45 characters).";
+            emailError.textContent = "Please enter a valid email address.";
+
             return false;
         }
 
         email.classList.remove("invalid");
         emailError.textContent = "";
+
         return true;
     }
 
+    // Validate password
     function validatePassword() {
-        if (!password.value) {
+
+        const value = password.value;
+
+        if (!value) {
+
             password.classList.add("invalid");
-            passwordError.textContent = "Password is required.";
+            passwordError.textContent = "Please enter your password.";
+
             return false;
         }
 
         password.classList.remove("invalid");
         passwordError.textContent = "";
+
         return true;
     }
 
-    toggle.addEventListener("click", () => {
-        const show = password.type === "password";
-        password.type = show ? "text" : "password";
-        toggle.textContent = show ? "Hide" : "Show";
-        toggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
-    });
+    // Loading state
+    function setLoading(loading) {
 
-    email.addEventListener("input", () => {
-        validateEmail();
-        clearStatus();
-    });
+        isLoading = loading;
 
-    password.addEventListener("input", () => {
-        validatePassword();
-        clearStatus();
-    });
+        loginButton.disabled = loading;
+        email.disabled = loading;
+        password.disabled = loading;
 
-    form.addEventListener("submit", async event => {
+        loginButtonText.textContent = loading
+            ? "Signing In..."
+            : "Sign In";
+    }
+
+    // Password visibility
+    if (togglePassword) {
+
+        togglePassword.addEventListener("click", () => {
+
+            const isPassword = password.type === "password";
+
+            password.type = isPassword ? "text" : "password";
+
+            togglePassword.textContent = isPassword
+                ? "Hide"
+                : "Show";
+
+            togglePassword.setAttribute(
+                "aria-label",
+                isPassword ? "Hide password" : "Show password"
+            );
+        });
+    }
+
+    // Login with email and password
+    async function loginUser(event) {
+
         event.preventDefault();
-        clearStatus();
 
-        if (!validateEmail() || !validatePassword()) {
-            showStatus("Please correct the highlighted fields.", "error");
+        if (isLoading) return;
+
+        clearStatus();
+        clearErrors();
+
+        const validEmail = validateEmail();
+        const validPassword = validatePassword();
+
+        if (!validEmail || !validPassword) {
+
+            showStatus("Please correct the highlighted fields.");
+
+            if (!validEmail) {
+                email.focus();
+            } else {
+                password.focus();
+            }
+
             return;
         }
 
-        button.disabled = true;
-        buttonText.textContent = "Signing In...";
+        const enteredEmail = email.value.trim().toLowerCase();
+        const enteredPassword = password.value;
+
+        setLoading(true);
 
         try {
+
             const { data, error } = await sb.auth.signInWithPassword({
-                email: email.value.trim().toLowerCase(),
-                password: password.value
+                email: enteredEmail,
+                password: enteredPassword
             });
 
-            if (error) throw error;
-            if (!data.session) throw new Error("Login session was not created.");
+            if (error) {
+
+                if (
+                    error.message &&
+                    error.message.toLowerCase().includes("email not confirmed")
+                ) {
+                    throw new Error(
+                        "Please verify your email address before signing in."
+                    );
+                }
+
+                throw error;
+            }
+
+            if (!data.user || !data.session) {
+                throw new Error(
+                    "Login session could not be created. Please try again."
+                );
+            }
+
+            showStatus(
+                "Login successful! Redirecting...",
+                "success"
+            );
 
             window.location.replace("index.html");
 
         } catch (error) {
+
             console.error("Login error:", error);
 
-            const message = (error.message || "").toLowerCase();
+            showStatus(
+                error.message || "Unable to sign in. Please try again."
+            );
 
-            if (message.includes("email not confirmed")) {
-                showStatus("Please confirm your email address before signing in.");
-            } else {
-                showStatus("Incorrect email or password. Please try again.");
-            }
-        } finally {
-            button.disabled = false;
-            buttonText.textContent = "Sign In";
+            setLoading(false);
         }
-    });
+    }
 
-    forgot.addEventListener("click", async event => {
-        event.preventDefault();
+    // Input events
+    email.addEventListener("input", () => {
+
+        validateEmail();
         clearStatus();
 
-        if (!validateEmail()) {
-            showStatus("Enter your registered email address first.");
-            email.focus();
-            return;
-        }
-
-        forgot.style.pointerEvents = "none";
-        forgot.textContent = "Sending...";
-
-        try {
-            const { error } = await sb.auth.resetPasswordForEmail(
-                email.value.trim().toLowerCase(),
-                {
-                    redirectTo: `${window.location.origin}/reset-password.html`
-                }
-            );
-
-            if (error) throw error;
-
-            showStatus(
-                "If an account exists for this email, a password reset link has been sent. Check your inbox.",
-                "success"
-            );
-        } catch (error) {
-            console.error("Password reset request error:", error);
-            showStatus(error.message || "Could not send the reset email.");
-        } finally {
-            forgot.style.pointerEvents = "";
-            forgot.textContent = "Forgot Password?";
-        }
     });
+
+    password.addEventListener("input", () => {
+
+        validatePassword();
+        clearStatus();
+
+    });
+
+    // Form submission
+    form.addEventListener("submit", loginUser);
+
+    console.log("Bahcelia email and password login initialized.");
+
 });

@@ -1,278 +1,405 @@
 
 document.addEventListener("DOMContentLoaded", () => {
     const sb = window.bahceliaSupabase;
-    const form = document.getElementById("registerForm");
 
-    if (!sb || !form) return;
+    if (!sb) {
+        console.error("Supabase client is unavailable.");
+        return;
+    }
 
     const fields = {
+        form: document.getElementById("registerForm"),
         fullName: document.getElementById("fullName"),
         email: document.getElementById("email"),
-        phone: document.getElementById("phone"),
         countryCode: document.getElementById("countryCode"),
+        phone: document.getElementById("phone"),
         address: document.getElementById("address"),
         password: document.getElementById("password"),
-        confirmPassword: document.getElementById("confirmPassword")
+        confirmPassword: document.getElementById("confirmPassword"),
+        otp: document.getElementById("otpCode"),
+        otpSection: document.getElementById("otpSection"),
+        sendButton: document.getElementById("sendOtpButton"),
+        verifyButton: document.getElementById("verifyOtpButton"),
+        resendButton: document.getElementById("resendOtpButton"),
+        status: document.getElementById("formStatus"),
+        addressCounter: document.getElementById("addressCounter")
     };
 
-    const errors = {
-        fullName: document.getElementById("nameError"),
-        email: document.getElementById("emailError"),
-        phone: document.getElementById("phoneError"),
-        address: document.getElementById("addressError"),
-        password: document.getElementById("passwordError"),
-        confirmPassword: document.getElementById("confirmError")
-    };
+    let busy = false;
+    let pendingEmail = "";
+    let otpSent = false;
+    let resendTimer = null;
+    let resendSeconds = 60;
 
-    const status = document.getElementById("formStatus");
-    const submitButton = form.querySelector('[type="submit"]');
+    // Full-screen loading overlay
+    const overlay = document.createElement("div");
+    overlay.id = "registrationLoadingOverlay";
+    overlay.innerHTML = `
+        <div class="registration-loader-box">
+            <div class="registration-spinner"></div>
+            <p id="registrationLoadingText">Please wait...</p>
+        </div>
+    `;
 
-    function showStatus(message, type = "error") {
-        status.textContent = message;
-        status.className = `form-status ${type}`;
-        status.hidden = false;
-    }
-
-    function clearStatus() {
-        status.textContent = "";
-        status.hidden = true;
-    }
-
-    function setError(key, message) {
-        fields[key].classList.add("invalid");
-        fields[key].classList.remove("valid");
-        errors[key].textContent = message;
-    }
-
-    function setValid(key) {
-        fields[key].classList.remove("invalid");
-        fields[key].classList.add("valid");
-        errors[key].textContent = "";
-    }
-
-    function validateName() {
-        const value = fields.fullName.value.trim();
-
-        if (!/^[A-Za-z]{3,20}$/.test(value)) {
-            setError("fullName", "Use 3–20 English letters only, without spaces.");
-            return false;
+    const overlayStyle = document.createElement("style");
+    overlayStyle.textContent = `
+        #registrationLoadingOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 35, 27, .72);
+            backdrop-filter: blur(5px);
+            cursor: wait;
         }
 
-        setValid("fullName");
-        return true;
-    }
-
-    function validateEmail() {
-        const value = fields.email.value.trim();
-        const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!value || value.length > 45 || !pattern.test(value)) {
-            setError("email", "Enter a valid email (maximum 45 characters).");
-            return false;
+        #registrationLoadingOverlay.active {
+            display: flex;
         }
 
-        setValid("email");
-        return true;
-    }
-
-    function validatePhone() {
-        fields.phone.value = fields.phone.value.replace(/\D/g, "").slice(0, 10);
-
-        if (!/^\d{10}$/.test(fields.phone.value)) {
-            setError("phone", "Phone number must contain exactly 10 digits.");
-            return false;
+        .registration-loader-box {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 16px;
+            text-align: center;
+            color: #18382d;
+            font-family: Arial, sans-serif;
+            box-shadow: 0 15px 50px rgba(0,0,0,.2);
         }
 
-        setValid("phone");
-        return true;
-    }
-
-    function validateAddress() {
-        const value = fields.address.value.trim();
-
-        if (value.length < 5 || value.length > 55) {
-            setError("address", "Address must be between 5 and 55 characters.");
-            return false;
+        .registration-spinner {
+            width: 38px;
+            height: 38px;
+            margin: 0 auto 15px;
+            border: 4px solid #e4ebe5;
+            border-top-color: #244b3c;
+            border-radius: 50%;
+            animation: registrationSpin .8s linear infinite;
         }
 
-        setValid("address");
-        return true;
+        @keyframes registrationSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        body.registration-busy {
+            overflow: hidden;
+        }
+    `;
+
+    document.head.appendChild(overlayStyle);
+    document.body.appendChild(overlay);
+
+    const loadingText = overlay.querySelector("#registrationLoadingText");
+
+    function setBusy(value, message = "Please wait...") {
+        busy = value;
+
+        overlay.classList.toggle("active", value);
+        document.body.classList.toggle("registration-busy", value);
+        loadingText.textContent = message;
+
+        fields.form.querySelectorAll("input, textarea, select, button")
+            .forEach(control => {
+                control.disabled = value;
+            });
+
+        if (!value) {
+            fields.sendButton.disabled = otpSent;
+            fields.verifyButton.disabled = !otpSent;
+            fields.resendButton.disabled = !otpSent || resendSeconds > 0;
+        }
     }
 
-    function updateChecklist() {
-        const password = fields.password.value;
+    function showStatus(message, type = "info") {
+        fields.status.textContent = message;
+        fields.status.className = `form-status ${type}`;
+    }
 
-        const checks = {
-            length: password.length >= 8 && password.length <= 12,
-            lower: /[a-z]/.test(password),
-            upper: /[A-Z]/.test(password),
-            number: /[0-9]/.test(password),
-            special: /[^A-Za-z0-9]/.test(password)
-        };
-
-        const items = [
-            ["lengthCheck", checks.length, "8–12 characters"],
-            ["lowerCheck", checks.lower, "One lowercase letter"],
-            ["upperCheck", checks.upper, "One uppercase letter"],
-            ["numberCheck", checks.number, "One number"],
-            ["specialCheck", checks.special, "One special character"]
-        ];
-
-        items.forEach(([id, passed, label]) => {
+    function clearErrors() {
+        [
+            "nameError",
+            "emailError",
+            "phoneError",
+            "addressError",
+            "passwordError",
+            "confirmPasswordError",
+            "otpError"
+        ].forEach(id => {
             const element = document.getElementById(id);
-            element.textContent = `${passed ? "✓" : "✕"} ${label}`;
-            element.classList.toggle("checked", passed);
+            if (element) element.textContent = "";
         });
 
-        return Object.values(checks).every(Boolean);
+        showStatus("");
     }
 
-    function validatePassword() {
-        if (!updateChecklist()) {
-            setError("password", "Please meet all password requirements.");
-            return false;
+    function showError(id, message) {
+        const element = document.getElementById(id);
+        if (element) element.textContent = message;
+    }
+
+    function getRegistrationData() {
+        return {
+            fullName: fields.fullName.value.trim(),
+            email: fields.email.value.trim().toLowerCase(),
+            phone: fields.countryCode.value + fields.phone.value.trim(),
+            address: fields.address.value.trim(),
+            password: fields.password.value,
+            confirmPassword: fields.confirmPassword.value
+        };
+    }
+
+    function validateRegistration(data) {
+        let valid = true;
+
+        if (data.fullName.length < 2) {
+            showError("nameError", "Please enter your full name.");
+            valid = false;
         }
 
-        setValid("password");
-        return true;
-    }
-
-    function validateConfirmPassword() {
-        if (
-            !fields.confirmPassword.value ||
-            fields.password.value !== fields.confirmPassword.value
-        ) {
-            setError("confirmPassword", "Passwords do not match.");
-            return false;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+            showError("emailError", "Please enter a valid email address.");
+            valid = false;
         }
 
-        setValid("confirmPassword");
-        return true;
+        if (!/^\d{10}$/.test(fields.phone.value.trim())) {
+            showError("phoneError", "Enter exactly 10 mobile digits.");
+            valid = false;
+        }
+
+        if (data.address.length < 5 || data.address.length > 55) {
+            showError("addressError", "Address must be 5 to 55 characters.");
+            valid = false;
+        }
+
+        if (data.password.length < 8) {
+            showError("passwordError", "Password must be at least 8 characters.");
+            valid = false;
+        }
+
+        if (data.password !== data.confirmPassword) {
+            showError("confirmPasswordError", "Passwords do not match.");
+            valid = false;
+        }
+
+        return valid;
     }
 
-    fields.fullName.addEventListener("input", () => {
-        validateName();
-        clearStatus();
-    });
+    function startResendCooldown() {
+        clearInterval(resendTimer);
 
-    fields.email.addEventListener("input", () => {
-        validateEmail();
-        clearStatus();
-    });
+        resendSeconds = 60;
+        fields.resendButton.disabled = true;
+        fields.resendButton.textContent = `Resend OTP (${resendSeconds}s)`;
 
-    fields.phone.addEventListener("input", () => {
-        validatePhone();
-        clearStatus();
-    });
+        resendTimer = setInterval(() => {
+            resendSeconds--;
 
+            if (resendSeconds <= 0) {
+                clearInterval(resendTimer);
+                fields.resendButton.disabled = false;
+                fields.resendButton.textContent = "Resend OTP";
+                return;
+            }
+
+            fields.resendButton.textContent =
+                `Resend OTP (${resendSeconds}s)`;
+        }, 1000);
+    }
+
+    // Address character counter
     fields.address.addEventListener("input", () => {
-        document.getElementById("addressCounter").textContent =
+        fields.addressCounter.textContent =
             `${fields.address.value.length}/55`;
-        validateAddress();
-        clearStatus();
     });
 
-    fields.password.addEventListener("input", () => {
-        validatePassword();
-        if (fields.confirmPassword.value) validateConfirmPassword();
-        clearStatus();
+    // Allow digits only in phone and OTP fields
+    fields.phone.addEventListener("input", () => {
+        fields.phone.value = fields.phone.value.replace(/\D/g, "").slice(0, 10);
     });
 
-    fields.confirmPassword.addEventListener("input", () => {
-        validateConfirmPassword();
-        clearStatus();
+    fields.otp.addEventListener("input", () => {
+        fields.otp.value = fields.otp.value.replace(/\D/g, "").slice(0, 6);
     });
 
-    document.querySelectorAll(".toggle-password").forEach(button => {
-        button.addEventListener("click", () => {
-            const input = document.getElementById(button.dataset.target);
-            const show = input.type === "password";
-
-            input.type = show ? "text" : "password";
-            button.textContent = show ? "Hide" : "Show";
-            button.setAttribute("aria-label", show ? "Hide password" : "Show password");
-        });
-    });
-
-    form.addEventListener("submit", async event => {
+    // Step 1: Create account and send signup OTP
+    fields.form.addEventListener("submit", async event => {
         event.preventDefault();
-        clearStatus();
 
-        const valid = [
-            validateName(),
-            validateEmail(),
-            validatePhone(),
-            validateAddress(),
-            validatePassword(),
-            validateConfirmPassword()
-        ].every(Boolean);
+        if (busy || otpSent) return;
 
-        if (!valid) {
-            showStatus("Please correct the highlighted fields.", "error");
-            form.querySelector(".invalid")?.focus();
+        clearErrors();
+
+        const data = getRegistrationData();
+
+        if (!validateRegistration(data)) return;
+
+        pendingEmail = data.email;
+
+        setBusy(true, "Creating your account and sending verification code...");
+
+        try {
+            const { data: signupData, error } = await sb.auth.signUp({
+                email: data.email,
+                password: data.password,
+                options: {
+                    data: {
+                        full_name: data.fullName,
+                        phone: data.phone,
+                        address: data.address
+                    }
+                }
+            });
+
+            if (error) {
+                throw error;
+            }
+
+            // Supabase may return an existing unconfirmed user without
+            // creating a fresh account. Do not treat that as a new signup.
+            if (
+                signupData.user &&
+                Array.isArray(signupData.user.identities) &&
+                signupData.user.identities.length === 0
+            ) {
+                throw new Error(
+                    "This email may already be registered. Please log in or use another email."
+                );
+            }
+
+            otpSent = true;
+
+            fields.otpSection.hidden = false;
+
+            // Keep registration details locked after OTP is sent.
+            [
+                fields.fullName,
+                fields.email,
+                fields.countryCode,
+                fields.phone,
+                fields.address,
+                fields.password,
+                fields.confirmPassword
+            ].forEach(input => {
+                input.disabled = true;
+            });
+
+            fields.sendButton.hidden = true;
+            fields.otp.focus();
+
+            startResendCooldown();
+
+            showStatus(
+                "Verification code sent. Please check your email and enter the 6-digit code.",
+                "success"
+            );
+
+        } catch (error) {
+            console.error("Registration error:", error);
+
+            showStatus(
+                error.message || "Unable to create account. Please try again.",
+                "error"
+            );
+
+        } finally {
+            setBusy(false);
+        }
+    });
+
+    // Step 2: Verify OTP and automatically log in
+    fields.verifyButton.addEventListener("click", async () => {
+        if (busy || !otpSent) return;
+
+        clearErrors();
+
+        const token = fields.otp.value.trim();
+
+        if (!/^\d{6}$/.test(token)) {
+            showError("otpError", "Please enter the complete 6-digit code.");
             return;
         }
 
-        const fullName = fields.fullName.value.trim();
-        const email = fields.email.value.trim().toLowerCase();
-        const phone = fields.countryCode.value + fields.phone.value;
-        const address = fields.address.value.trim();
-        const password = fields.password.value;
-
-        submitButton.disabled = true;
-        submitButton.textContent = "Creating Account...";
+        setBusy(true, "Verifying your email...");
 
         try {
-            const { data, error } = await sb.auth.signUp({
-                email,
-                password,
-                options: {
-                    data: {
-                        full_name: fullName,
-                        phone,
-                        address
-                    },
-                    emailRedirectTo: `${window.location.origin}/login.html`
-                }
+            const { data, error } = await sb.auth.verifyOtp({
+                email: pendingEmail,
+                token,
+                type: "signup"
             });
 
             if (error) throw error;
 
-            if (data.session) {
-                showStatus(
-                    "Account created successfully. You are signed in!",
-                    "success"
-                );
-            } else {
-                showStatus(
-                    "Account created. Please check your email and confirm your email address before signing in.",
-                    "success"
+            if (!data.session || !data.user) {
+                throw new Error(
+                    "Email verified, but a login session was not created. Please log in."
                 );
             }
 
-            form.reset();
-            document.getElementById("addressCounter").textContent = "0/55";
-            updateChecklist();
+            showStatus(
+                "Your account is verified! Redirecting...",
+                "success"
+            );
 
-            Object.keys(fields).forEach(key => {
-                fields[key].classList.remove("valid", "invalid");
-            });
+            clearInterval(resendTimer);
 
-            Object.values(errors).forEach(element => {
-                element.textContent = "";
-            });
+            setTimeout(() => {
+                window.location.replace("index.html");
+            }, 1000);
 
         } catch (error) {
-            console.error("Registration error:", error);
+            console.error("OTP verification error:", error);
+
+            showError(
+                "otpError",
+                error.message || "Invalid or expired verification code."
+            );
+
             showStatus(
-                error.message || "Registration failed. Please try again.",
+                "Verification failed. Please check the code and try again.",
                 "error"
             );
+
         } finally {
-            submitButton.disabled = false;
-            submitButton.textContent = "Create My Account";
+            setBusy(false);
         }
     });
 
-    updateChecklist();
+    // Step 3: Resend signup OTP
+    fields.resendButton.addEventListener("click", async () => {
+        if (busy || !otpSent || resendSeconds > 0) return;
+
+        setBusy(true, "Sending a new verification code...");
+
+        try {
+            const { error } = await sb.auth.resend({
+                type: "signup",
+                email: pendingEmail
+            });
+
+            if (error) throw error;
+
+            startResendCooldown();
+
+            showStatus(
+                "A new verification code has been sent to your email.",
+                "success"
+            );
+
+        } catch (error) {
+            console.error("Resend OTP error:", error);
+
+            showStatus(
+                error.message || "Could not resend the code. Please try again.",
+                "error"
+            );
+
+        } finally {
+            setBusy(false);
+        }
+    });
+
+    console.log("Bahcelia password registration initialized.");
 });

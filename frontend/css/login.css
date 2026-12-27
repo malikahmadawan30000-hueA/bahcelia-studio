@@ -46,8 +46,6 @@ body {
     color: var(--forest);
 }
 
-/* LARGE ORIGINAL LOGO */
-
 .brand-logo {
     display: block;
     width: 100px;
@@ -56,8 +54,6 @@ body {
     object-fit: contain;
     object-position: center;
 }
-
-/* LARGE BRAND NAME */
 
 .brand-name {
     font-family: "Playfair Display", serif;
@@ -214,6 +210,12 @@ body {
     color: #A5AAA4;
 }
 
+.form-group input:disabled {
+    background: #F0F1ED;
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
 /* PASSWORD */
 
 .password-label {
@@ -238,12 +240,16 @@ body {
 
 .password-wrapper {
     position: relative;
+    width: 100%;
 }
 
 .password-wrapper input {
     padding-right: 80px;
 }
 
+/* Supports both HTML class names */
+
+.password-toggle,
 .toggle-password {
     position: absolute;
     top: 50%;
@@ -256,6 +262,19 @@ body {
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
+    padding: 8px 4px;
+}
+
+.password-toggle:hover,
+.toggle-password:hover {
+    color: var(--earth);
+}
+
+.password-toggle:focus-visible,
+.toggle-password:focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 3px;
+    border-radius: 3px;
 }
 
 /* VALIDATION */
