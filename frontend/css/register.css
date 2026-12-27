@@ -1,4 +1,4 @@
-
+﻿
 * {
     margin: 0;
     padding: 0;
@@ -125,7 +125,7 @@ body {
             rgba(15, 42, 30, 0.88),
             rgba(15, 42, 30, 0.12)
         ),
-        url('../assets/gardening.png');
+        url('../assets/gardening.webp');
 
     background-size: cover;
     background-position: center;

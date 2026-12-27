@@ -1,46 +1,9 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-  const intro = document.getElementById("gardenIntro");
-  const enterButton = document.getElementById("enterGarden");
-  const skipButton = document.getElementById("skipIntro");
+  // SHOW WEBSITE IMMEDIATELY
   const siteContent = document.getElementById("siteContent");
-  const body = document.body;
 
-  // GARDEN GATE INTRO
-  function openGarden() {
-    if (!intro || intro.classList.contains("opening")) return;
-
-    intro.classList.add("opening");
-    body.classList.remove("intro-active");
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    const waitTime = reducedMotion ? 100 : 2100;
-
-    window.setTimeout(() => {
-      intro.classList.add("intro-hidden");
-
-      if (siteContent) {
-        siteContent.classList.add("site-visible");
-      }
-
-      startScrollReveal();
-    }, waitTime);
-  }
-
-  if (intro) {
-    body.classList.add("intro-active");
-
-    if (enterButton) {
-      enterButton.addEventListener("click", openGarden);
-    }
-
-    if (skipButton) {
-      skipButton.addEventListener("click", openGarden);
-    }
-  } else if (siteContent) {
+  if (siteContent) {
     siteContent.classList.add("site-visible");
   }
 
@@ -90,6 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!cartCount) return;
 
     const cart = getCart();
+
     const totalItems = cart.reduce(
       (total, item) => total + (Number(item.quantity) || 0),
       0
@@ -106,6 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!productName || !Number.isFinite(productPrice)) return;
 
       const cart = getCart();
+
       const existingProduct = cart.find(
         (item) => item.name === productName
       );
@@ -123,6 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
       saveCart(cart);
 
       const originalText = button.textContent;
+
       button.textContent = "Added to bag ✓";
       button.classList.add("added");
 
@@ -152,6 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // FOOTER YEAR
   const currentYear = document.getElementById("currentYear");
+
   if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
   }
@@ -166,6 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
       revealElements.forEach((element) => {
         element.classList.add("visible");
       });
+
       return;
     }
 
@@ -184,11 +152,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     );
 
-    revealElements.forEach((element) => observer.observe(element));
+    revealElements.forEach((element) => {
+      observer.observe(element);
+    });
   }
 
-  // Also reveal content if the introduction has already been skipped.
-  if (intro && intro.classList.contains("intro-hidden")) {
-    startScrollReveal();
-  }
+  // START REVEAL WITHOUT WAITING FOR AN INTRO
+  startScrollReveal();
 });

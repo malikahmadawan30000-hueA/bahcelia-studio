@@ -1,5 +1,4 @@
-
-:root {
+﻿:root {
   --forest: #18382d;
   --green: #244b3c;
   --sage: #a8b5a0;
@@ -30,10 +29,6 @@ body {
   line-height: 1.7;
 }
 
-body.intro-active {
-  overflow: hidden;
-}
-
 a {
   color: inherit;
   text-decoration: none;
@@ -53,178 +48,13 @@ img {
   width: 100%;
 }
 
-.site-content {
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 1s ease, visibility 1s ease;
+[hidden] {
+  display: none !important;
 }
 
-.site-content.site-visible {
+.site-content {
   opacity: 1;
   visibility: visible;
-}
-
-/* GARDEN INTRO */
-
-.garden-intro {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  overflow: hidden;
-  background: var(--forest);
-}
-
-.intro-garden {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(rgba(14, 35, 27, .2), rgba(14, 35, 27, .3)),
-    url("../assets/open-garden.png") center / cover no-repeat;
-  transform: scale(1.04);
-}
-
-.gate-panel {
-  position: absolute;
-  z-index: 3;
-  top: 0;
-  bottom: 0;
-  width: 50.2%;
-  background-image: url("../assets/garden-entrance.png");
-  background-repeat: no-repeat;
-  background-size: 200% 100%;
-  transition: transform 1.8s cubic-bezier(.76, 0, .24, 1);
-  will-change: transform;
-}
-
-.gate-left {
-  left: 0;
-  background-position: left center;
-  transform-origin: left center;
-  border-right: 1px solid rgba(255,255,255,.18);
-}
-
-.gate-right {
-  right: 0;
-  background-position: right center;
-  transform-origin: right center;
-  border-left: 1px solid rgba(255,255,255,.18);
-}
-
-.intro-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 25%, rgba(0,0,0,.38) 100%);
-  transition: opacity 1s ease;
-}
-
-.intro-welcome {
-  position: absolute;
-  z-index: 5;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 30px;
-  color: white;
-  transition: opacity .55s ease, transform .7s ease;
-}
-
-.intro-logo {
-  width: min(210px, 48vw);
-  height: auto;
-  max-height: 110px;
-  object-fit: contain;
-  margin-bottom: 28px;
-  filter: drop-shadow(0 3px 15px rgba(0,0,0,.3));
-}
-
-.eyebrow {
-  font-size: .82rem;
-  font-weight: 700;
-  letter-spacing: .19em;
-  text-transform: uppercase;
-  color: var(--green);
-  margin-bottom: 18px;
-}
-
-.intro-welcome .eyebrow,
-.light-eyebrow {
-  color: #e0e7dc;
-}
-
-.intro-welcome h1 {
-  font-family: var(--serif);
-  font-size: clamp(3.2rem, 7vw, 6.6rem);
-  font-weight: 400;
-  line-height: 1.08;
-  text-shadow: 0 3px 25px rgba(0,0,0,.35);
-}
-
-.intro-description {
-  font-size: 1.08rem;
-  margin: 20px 0 30px;
-  color: rgba(255,255,255,.9);
-}
-
-.enter-button {
-  padding: 17px 34px;
-  border: 1px solid rgba(255,255,255,.8);
-  background: var(--cream);
-  color: var(--forest);
-  font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: .04em;
-  transition: background .25s ease, color .25s ease, transform .25s ease;
-}
-
-.enter-button span {
-  margin-left: 15px;
-  font-size: 1.25rem;
-}
-
-.enter-button:hover {
-  background: var(--forest);
-  color: white;
-  transform: translateY(-3px);
-}
-
-.skip-intro {
-  margin-top: 18px;
-  border: 0;
-  background: transparent;
-  color: rgba(255,255,255,.8);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  font-size: .9rem;
-}
-
-.garden-intro.opening .gate-left {
-  transform: perspective(1200px) rotateY(-105deg);
-}
-
-.garden-intro.opening .gate-right {
-  transform: perspective(1200px) rotateY(105deg);
-}
-
-.garden-intro.opening .intro-welcome {
-  opacity: 0;
-  transform: scale(.96);
-  pointer-events: none;
-}
-
-.garden-intro.opening .intro-vignette {
-  opacity: 0;
-}
-
-.garden-intro.intro-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity .8s ease, visibility .8s ease;
 }
 
 /* ANNOUNCEMENT + HEADER */
@@ -299,10 +129,9 @@ img {
   flex-shrink: 0;
 }
 
-.header-icon {
-  font-size: 1.7rem;
-  line-height: 1;
-  color: var(--forest);
+.header-link {
+  border: 0;
+  background: transparent;
 }
 
 .cart-link {
@@ -344,20 +173,23 @@ img {
 
 .hero-section {
   position: relative;
-  min-height: min(760px, 78vw);
   min-height: clamp(570px, 76vh, 790px);
   display: flex;
   align-items: center;
   overflow: hidden;
   color: white;
-  background:
-    url("../assets/hero-plants.png") center 48% / cover no-repeat;
+  background: url("../assets/hero-plants.webp") center 48% / cover no-repeat;
 }
 
 .hero-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(15,37,28,.82) 0%, rgba(15,37,28,.56) 44%, rgba(15,37,28,.08) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(15,37,28,.82) 0%,
+    rgba(15,37,28,.56) 44%,
+    rgba(15,37,28,.08) 100%
+  );
 }
 
 .hero-content {
@@ -366,6 +198,19 @@ img {
   width: min(650px, 90%);
   margin-left: max(7%, calc((100vw - 1250px) / 2));
   padding: 90px 0;
+}
+
+.eyebrow {
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 18px;
+}
+
+.light-eyebrow {
+  color: #e0e7dc;
 }
 
 .hero-content h1 {
@@ -548,8 +393,8 @@ h2 em {
 
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .category-card {
@@ -576,7 +421,11 @@ h2 em {
 .category-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(12,31,23,.78), transparent 75%);
+  background: linear-gradient(
+    0deg,
+    rgba(12,31,23,.78),
+    transparent 75%
+  );
 }
 
 .category-info {
@@ -604,7 +453,7 @@ h2 em {
   font-size: .87rem;
 }
 
-/* PRODUCTS */
+/* FEATURED PRODUCTS */
 
 .shop-section {
   background: var(--cream);
@@ -693,10 +542,61 @@ h2 em {
   color: white;
 }
 
+.add-cart-button.added {
+  background: var(--forest);
+  color: white;
+}
+
 .demo-note {
   margin-top: 20px;
   color: var(--muted);
   font-size: .82rem;
+}
+
+/* CUSTOM POTS FEATURE */
+
+.custom-section {
+  position: relative;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15,40,29,.92),
+      rgba(15,40,29,.62),
+      rgba(15,40,29,.18)
+    ),
+    url("../assets/Sunlit Modern Indoor Garden.webp") center / cover no-repeat;
+}
+
+.custom-content {
+  position: relative;
+  z-index: 1;
+  width: min(620px, 88%);
+  margin-left: max(7%, calc((100vw - 1250px) / 2));
+  padding: 90px 0;
+}
+
+.custom-content h2 {
+  margin-bottom: 25px;
+  font-family: var(--serif);
+  font-size: clamp(3rem, 5.5vw, 5.3rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.custom-content h2 em {
+  color: var(--sage);
+}
+
+.custom-content p:not(.eyebrow) {
+  max-width: 510px;
+  margin-bottom: 32px;
+  color: rgba(255,255,255,.88);
+  font-size: 1.08rem;
 }
 
 /* STORY */
@@ -715,8 +615,13 @@ h2 em {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(15,40,29,.92) 0%, rgba(15,40,29,.72) 48%, rgba(15,40,29,.12) 100%),
-    url("../assets/Luxury%20Botanical%20Greenhouse.png") center / cover no-repeat;
+    linear-gradient(
+      90deg,
+      rgba(15,40,29,.92) 0%,
+      rgba(15,40,29,.72) 48%,
+      rgba(15,40,29,.12) 100%
+    ),
+    url("../assets/Luxury Botanical Greenhouse.webp") center / cover no-repeat;
 }
 
 .story-content {
@@ -727,8 +632,7 @@ h2 em {
   padding: 100px 0;
 }
 
-.story-content h2,
-.newsletter-inner h2 {
+.story-content h2 {
   margin-bottom: 25px;
   font-family: var(--serif);
   font-size: clamp(3rem, 5.5vw, 5.3rem);
@@ -743,7 +647,7 @@ h2 em {
   font-size: 1.08rem;
 }
 
-/* CARE */
+/* PLANT CARE */
 
 .care-section {
   display: grid;
@@ -772,7 +676,7 @@ h2 em {
   text-align: center;
   background:
     linear-gradient(rgba(18,53,39,.86), rgba(18,53,39,.88)),
-    url("../assets/open-garden.png") center / cover no-repeat;
+    url("../assets/open-garden.webp") center / cover no-repeat;
 }
 
 .newsletter-inner {
@@ -783,6 +687,10 @@ h2 em {
 
 .newsletter-inner h2 {
   margin-bottom: 12px;
+  font-family: var(--serif);
+  font-size: clamp(3rem, 5.5vw, 5.3rem);
+  font-weight: 400;
+  line-height: 1.1;
 }
 
 .newsletter-inner h2 em {
@@ -945,7 +853,7 @@ h2 em {
   }
 
   .category-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .category-card {
@@ -977,8 +885,7 @@ h2 em {
     margin-left: auto;
   }
 
-  .header-link,
-  .header-icon {
+  .header-link {
     display: none;
   }
 
@@ -1006,7 +913,11 @@ h2 em {
   }
 
   .hero-shade {
-    background: linear-gradient(90deg, rgba(15,37,28,.82), rgba(15,37,28,.35));
+    background: linear-gradient(
+      90deg,
+      rgba(15,37,28,.82),
+      rgba(15,37,28,.35)
+    );
   }
 
   .hero-content {
@@ -1054,6 +965,7 @@ h2 em {
   }
 
   .category-grid {
+    grid-template-columns: 1fr 1fr;
     gap: 12px;
   }
 
@@ -1083,6 +995,21 @@ h2 em {
 
   .product-details h3 {
     font-size: 1.15rem;
+  }
+
+  .custom-section {
+    min-height: 500px;
+  }
+
+  .custom-content {
+    margin-left: 6%;
+    padding: 75px 0;
+  }
+
+  .custom-content h2,
+  .story-content h2,
+  .newsletter-inner h2 {
+    font-size: clamp(2.7rem, 10vw, 4rem);
   }
 
   .story-section {
@@ -1124,14 +1051,6 @@ h2 em {
 }
 
 @media (max-width: 420px) {
-  .intro-welcome h1 {
-    font-size: 3.1rem;
-  }
-
-  .intro-description {
-    font-size: .95rem;
-  }
-
   .category-grid {
     grid-template-columns: 1fr;
   }
@@ -1150,6 +1069,8 @@ h2 em {
     gap: 20px;
   }
 }
+
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
   *,
