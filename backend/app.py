@@ -17,6 +17,8 @@ from supabase import create_client
 BASE_DIR = Path(__file__).resolve().parent
 ENV_FILE = BASE_DIR / ".env"
 
+# Load local .env when available.
+# On Vercel, environment variables come from project settings.
 load_dotenv(dotenv_path=ENV_FILE, override=True)
 
 SUPABASE_URL = (
@@ -34,14 +36,29 @@ SUPABASE_SERVICE_ROLE_KEY = (
 
 app = Flask(__name__)
 
+# Add deployed frontend URL in FRONTEND_URL.
+# Multiple URLs can be separated with commas in CORS_ORIGINS.
+
+allowed_origins = [
+    "http://127.0.0.1:5500",
+    "http://localhost:5500"
+]
+
+extra_origins = os.getenv("CORS_ORIGINS", "")
+frontend_url = os.getenv("FRONTEND_URL", "")
+
+for origin in [frontend_url, *extra_origins.split(",")]:
+    origin = origin.strip().rstrip("/")
+
+    if origin and origin not in allowed_origins:
+        allowed_origins.append(origin)
+
+
 CORS(
     app,
     resources={
         r"/api/*": {
-            "origins": [
-                "http://127.0.0.1:5500",
-                "http://localhost:5500"
-            ],
+            "origins": allowed_origins,
             "allow_headers": [
                 "Content-Type",
                 "Authorization"
@@ -69,11 +86,6 @@ supabase_error = None
 def connect_supabase():
 
     global supabase, supabase_error
-
-    if not ENV_FILE.exists():
-        supabase_error = "The backend .env file was not found."
-        app.logger.error(supabase_error)
-        return
 
     if not SUPABASE_URL or not SUPABASE_SERVICE_ROLE_KEY:
         supabase_error = "Supabase environment variables are missing."
@@ -381,7 +393,7 @@ def admin_inventory():
 
 
 # --------------------------------------------------
-# 11. START SERVER
+# 11. LOCAL DEVELOPMENT SERVER
 # --------------------------------------------------
 
 if __name__ == "__main__":
