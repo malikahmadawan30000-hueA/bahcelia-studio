@@ -1,7 +1,7 @@
 
 /* =========================================
    BAHCELIA STUDIO - CUSTOMER ACCOUNT
-   Compatible with the supplied account.html
+   Uses the supplied account.html and auth.js
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", initAccount);
@@ -43,7 +43,10 @@ async function initAccount() {
         currentUser = account.user;
         currentProfile = account.profile || {};
 
-        await loadProfile();
+        // Profile is already returned by requireCustomer().
+        // No second Supabase profile request is needed.
+        renderProfile();
+
         await loadOrders();
 
         console.log("Bahcelia customer account loaded.");
@@ -184,17 +187,14 @@ function setupTabs() {
             const tabName = button.dataset.tab;
 
             tabButtons.forEach(tab => {
-                const active = tab === button;
-
                 tab.setAttribute(
                     "aria-selected",
-                    active ? "true" : "false"
+                    tab === button ? "true" : "false"
                 );
             });
 
             document.querySelectorAll(".tab-panel").forEach(panel => {
-                const active = panel.id === `panel-${tabName}`;
-                panel.hidden = !active;
+                panel.hidden = panel.id !== `panel-${tabName}`;
             });
         });
     });
@@ -218,21 +218,7 @@ function openTab(tabName) {
    PROFILE
 ========================================= */
 
-async function loadProfile() {
-    const { data, error } = await supabaseClient
-        .from("profiles")
-        .select("id, full_name, role, phone, address, avatar_url")
-        .eq("id", currentUser.id)
-        .maybeSingle();
-
-    if (error) {
-        console.error("Profile loading error:", error);
-    }
-
-    if (data) {
-        currentProfile = data;
-    }
-
+function renderProfile() {
     const fullName =
         currentProfile.full_name ||
         currentUser.user_metadata?.full_name ||
@@ -246,24 +232,15 @@ async function loadProfile() {
     setText("avatarInitial", getInitial(fullName));
     setText("profileAvatarInitial", getInitial(fullName));
 
-    if (getElement("accountFullName")) {
-        getElement("accountFullName").value =
-            currentProfile.full_name || "";
-    }
+    const nameInput = getElement("accountFullName");
+    const emailInput = getElement("accountEmail");
+    const phoneInput = getElement("accountPhone");
+    const addressInput = getElement("accountAddress");
 
-    if (getElement("accountEmail")) {
-        getElement("accountEmail").value = email;
-    }
-
-    if (getElement("accountPhone")) {
-        getElement("accountPhone").value =
-            currentProfile.phone || "";
-    }
-
-    if (getElement("accountAddress")) {
-        getElement("accountAddress").value =
-            currentProfile.address || "";
-    }
+    if (nameInput) nameInput.value = currentProfile.full_name || "";
+    if (emailInput) emailInput.value = email;
+    if (phoneInput) phoneInput.value = currentProfile.phone || "";
+    if (addressInput) addressInput.value = currentProfile.address || "";
 
     updateAvatar(currentProfile.avatar_url);
 }
@@ -292,7 +269,6 @@ function updateAvatar(url) {
 
         if (avatarInitial) avatarInitial.hidden = true;
         if (profileAvatarInitial) profileAvatarInitial.hidden = true;
-
     } else {
         if (avatarImage) {
             avatarImage.removeAttribute("src");
@@ -322,14 +298,9 @@ function setupProfileForm() {
 
         if (!currentUser) return;
 
-        const fullName =
-            getElement("accountFullName").value.trim();
-
-        const phone =
-            getElement("accountPhone").value.trim();
-
-        const address =
-            getElement("accountAddress").value.trim();
+        const fullName = getElement("accountFullName")?.value.trim() || "";
+        const phone = getElement("accountPhone")?.value.trim() || "";
+        const address = getElement("accountAddress")?.value.trim() || "";
 
         const saveButton = getElement("accountSaveButton");
 
@@ -338,8 +309,10 @@ function setupProfileForm() {
             return;
         }
 
-        saveButton.disabled = true;
-        saveButton.textContent = "Saving...";
+        if (saveButton) {
+            saveButton.disabled = true;
+            saveButton.textContent = "Saving...";
+        }
 
         try {
             const { data, error } = await supabaseClient
@@ -360,9 +333,7 @@ function setupProfileForm() {
                 ...data
             };
 
-            setText("profileName", fullName);
-            setText("avatarInitial", getInitial(fullName));
-            setText("profileAvatarInitial", getInitial(fullName));
+            renderProfile();
 
             showMessage("Profile updated successfully.", "success");
 
@@ -371,8 +342,10 @@ function setupProfileForm() {
             showMessage(error.message || "Could not save profile.", "error");
 
         } finally {
-            saveButton.disabled = false;
-            saveButton.textContent = "Save Changes";
+            if (saveButton) {
+                saveButton.disabled = false;
+                saveButton.textContent = "Save Changes";
+            }
         }
     });
 }
@@ -530,7 +503,6 @@ function updateOrderStats() {
 
 function orderCardHTML(order) {
     const items = order.order_items || [];
-
     const statusClass = getStatusClass(order.order_status);
 
     const itemsHTML = items.map(item => `
@@ -539,32 +511,27 @@ function orderCardHTML(order) {
                 <strong>${escapeHTML(item.product_name)}</strong>
                 <small>Quantity: ${Number(item.quantity || 0)}</small>
             </div>
-
             <span>${escapeHTML(formatCurrency(item.line_total))}</span>
         </div>
     `).join("");
 
     return `
         <article class="order-card">
-
             <div class="order-top">
                 <div>
                     <div class="order-number">
                         Order #${escapeHTML(order.id)}
                     </div>
-
                     <div class="order-date">
                         ${escapeHTML(formatDate(order.created_at))}
                     </div>
                 </div>
-
                 <span class="order-badge ${statusClass}">
                     ${escapeHTML(getOrderStatusLabel(order.order_status))}
                 </span>
             </div>
 
             <div class="order-content">
-
                 ${itemsHTML || "<p>Order item details unavailable.</p>"}
 
                 <div class="order-footer">
@@ -572,7 +539,6 @@ function orderCardHTML(order) {
                         <span class="order-total">
                             ${escapeHTML(formatCurrency(order.total_amount))}
                         </span>
-
                         <small>
                             Payment: ${escapeHTML(order.payment_status || "Not specified")}
                         </small>
@@ -586,7 +552,6 @@ function orderCardHTML(order) {
                         Track Order
                     </button>
                 </div>
-
             </div>
         </article>
     `;
@@ -739,7 +704,7 @@ function setupOrderTracking() {
     form.addEventListener("submit", event => {
         event.preventDefault();
 
-        const orderId = getElement("trackOrderId").value.trim();
+        const orderId = getElement("trackOrderId")?.value.trim() || "";
 
         if (!orderId) {
             showTrackingMessage("Please enter your order ID.");
@@ -835,20 +800,17 @@ function renderTracking(order) {
                 <strong>${escapeHTML(item.product_name)}</strong>
                 <small>Quantity: ${Number(item.quantity || 0)}</small>
             </div>
-
             <span>${escapeHTML(formatCurrency(item.line_total))}</span>
         </div>
     `).join("");
 
     result.innerHTML = `
         <div class="panel tracking-summary">
-
             <div class="order-top">
                 <div>
                     <span class="order-number">
                         Order #${escapeHTML(order.id)}
                     </span>
-
                     <div class="order-date">
                         ${escapeHTML(formatDate(order.created_at))}
                     </div>
@@ -860,11 +822,9 @@ function renderTracking(order) {
             </div>
 
             <h3>Order Progress</h3>
-
             ${timelineHTML}
 
             <h3>Order Items</h3>
-
             ${itemsHTML || "<p>Item details unavailable.</p>"}
 
             <div class="order-footer">
@@ -883,7 +843,6 @@ function renderTracking(order) {
             <p class="form-note">
                 Last updated: ${escapeHTML(formatDate(order.updated_at))}
             </p>
-
         </div>
     `;
 }

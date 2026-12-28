@@ -1,9 +1,8 @@
-
 /* =========================================
    BAHCELIA STUDIO - AUTHENTICATION HELPERS
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
     const sb = window.bahceliaSupabase;
 
     if (!sb) {
@@ -11,15 +10,17 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    // Read the persisted session locally first.
+    // Supabase handles token refresh when the session needs it.
     async function getCurrentUser() {
-        const { data, error } = await sb.auth.getUser();
+        const { data, error } = await sb.auth.getSession();
 
         if (error) {
-            console.error("Unable to get user:", error.message);
+            console.error("Unable to read session:", error.message);
             return null;
         }
 
-        return data.user || null;
+        return data.session?.user || null;
     }
 
     async function getUserProfile(userId) {
@@ -29,14 +30,14 @@ document.addEventListener("DOMContentLoaded", () => {
             .from("profiles")
             .select("id, full_name, role, phone, address, avatar_url")
             .eq("id", userId)
-            .single();
+            .maybeSingle();
 
         if (error) {
             console.error("Unable to get profile:", error.message);
             return null;
         }
 
-        return data;
+        return data || null;
     }
 
     async function requireCustomer() {
@@ -54,6 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return null;
         }
 
+        // Return both so the account page does not fetch the profile again.
         return { user, profile };
     }
 
@@ -69,14 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
         window.location.replace("login.html");
     }
 
-    // Attach logout to any page containing this button.
-    document.querySelectorAll("#logoutButton").forEach(button => {
-        button.addEventListener("click", event => {
-            event.preventDefault();
-            logout();
-        });
-    });
-
+    // Expose helpers immediately.
     window.BAHCELIA_AUTH = {
         getCurrentUser,
         getUserProfile,
@@ -84,5 +79,13 @@ document.addEventListener("DOMContentLoaded", () => {
         logout
     };
 
+    // Attach logout handlers.
+    document.querySelectorAll("#logoutButton").forEach(button => {
+        button.addEventListener("click", event => {
+            event.preventDefault();
+            logout();
+        });
+    });
+
     console.log("Bahcelia authentication helpers initialized.");
-});
+})();
