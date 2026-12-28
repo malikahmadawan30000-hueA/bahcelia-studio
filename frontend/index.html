@@ -2,505 +2,783 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#18382d">
-  <meta name="description" content="Bahcelia Studio — Where Nature Meets Design.">
-  <title>Bahcelia Studio | Where Nature Meets Design</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#18382d">
+    <meta name="description" content="Bahcelia Studio — Where Nature Meets Design.">
+    <title>Bahcelia Studio | Where Nature Meets Design</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        /* HEADER PROFILE */
+
+        .header-profile-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            text-decoration: none;
+            color: inherit;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .header-profile-link[hidden] {
+            display: none !important;
+        }
+
+        .header-profile-photo,
+        .header-profile-initial {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: inline-grid;
+            place-items: center;
+            background: #e7eee7;
+            color: #18382d;
+            border: 2px solid #dce8dc;
+            font-weight: 700;
+        }
+
+        .header-profile-name {
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* SEARCH */
+
+        .home-search-form {
+            position: relative;
+        }
+
+        .home-search-form input {
+            min-width: 0;
+        }
+
+        .clear-search {
+            cursor: pointer;
+        }
+
+        .search-results-message {
+            margin-top: 15px;
+            color: #315c43;
+            font-size: .9rem;
+        }
+
+        .collection-card[hidden],
+        .featured-product[hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+            .header-profile-name {
+                max-width: 75px;
+            }
+
+            .header-profile-photo,
+            .header-profile-initial {
+                width: 32px;
+                height: 32px;
+                min-width: 32px;
+            }
+        }
+    </style>
 </head>
 
 <body>
+
 <div class="site-content">
 
-  <div class="announcement-bar">
-    Bring a little more nature into your everyday life.
-  </div>
+    <!-- ANNOUNCEMENT BAR -->
 
-  <header class="site-header">
-    <div class="header-inner">
-
-      <a href="#home" class="brand">
-        <img src="assets/bahcelia-logo.png" alt="Bahcelia Studio">
-      </a>
-
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="main-nav" id="mainNav">
-        <a href="#home">Home</a>
-        <a href="#shop">Shop</a>
-        <a href="#categories">Collections</a>
-        <a href="#story">Our Story</a>
-        <a href="#plant-care">Plant Care</a>
-        <a href="#contact">Contact</a>
-      </nav>
-
-      <div class="header-actions">
-
-        <button type="button" class="header-search-button"
-          id="headerSearchButton" aria-label="Open search">
-          <span class="search-icon"></span>
-          <span>Search</span>
-        </button>
-
-        <a href="login.html" class="header-link" id="signInLink">Sign In</a>
-        <a href="register.html" class="header-link" id="registerLink">Create Account</a>
-        <a href="account.html" class="header-link" id="accountLink" hidden>My Account</a>
-        <button type="button" class="header-link" id="logoutButton" hidden>Logout</button>
-
-        <a href="cart.html" class="cart-link">
-          Cart 🛒 <span id="cartCount">0</span>
-        </a>
-
-      </div>
-    </div>
-  </header>
-
-  <main>
-
-    <!-- HERO SECTION -->
-    <section class="hero-section" id="home">
-      <div class="hero-overlay"></div>
-
-      <div class="hero-content reveal">
-        <p class="eyebrow light">THE ART OF LIVING WITH PLANTS</p>
-
-        <h1>Make room<br>for <em>nature.</em></h1>
-
-        <p class="hero-description">
-          From seeds and beautiful plants to personalised pots and growing
-          essentials, discover everything you need to bring your green ideas to life.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#categories" class="button button-light">
-            Explore our collections
-          </a>
-
-          <a href="#story" class="hero-text-link">
-            Discover our story <span>→</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="hero-caption">
-        <span>01 / 04</span>
-        <span>Nature, thoughtfully curated.</span>
-      </div>
-    </section>
-
-    <!-- HOMEPAGE SEARCH -->
-    <section class="search-section" id="homeSearchSection">
-      <div class="search-wrap reveal">
-
-        <p class="eyebrow">FIND YOUR NEXT FAVOURITE</p>
-
-        <h2>A little something <em>green.</em></h2>
-
-        <p class="search-intro">
-          Search plants, pots, seeds and everything in between.
-        </p>
-
-        <form id="homeSearchForm" class="home-search-form" role="search">
-
-          <span class="search-icon large" aria-hidden="true"></span>
-
-          <label class="sr-only" for="homeSearchInput">
-            Search collections and products
-          </label>
-
-          <input
-            id="homeSearchInput"
-            type="search"
-            placeholder="Try indoor plants, pots or seeds..."
-            autocomplete="off"
-          >
-
-          <button type="submit">
-            Search <span>→</span>
-          </button>
-
-          <button
-            type="button"
-            id="clearHomeSearch"
-            class="clear-search"
-            aria-label="Clear search"
-            hidden
-          >×</button>
-
-        </form>
-
-        <div class="search-suggestions">
-          <span>Popular:</span>
-          <button type="button" class="search-chip" data-search-term="indoor plants">Indoor plants</button>
-          <button type="button" class="search-chip" data-search-term="pots">Pots</button>
-          <button type="button" class="search-chip" data-search-term="plant care">Plant care</button>
-          <button type="button" class="search-chip" data-search-term="custom pots">Custom pots</button>
-        </div>
-
-        <p id="searchResultsMessage" class="search-results-message" aria-live="polite"></p>
-
-      </div>
-    </section>
-
-    <!-- COLLECTIONS -->
-    <section class="collections-section section-padding" id="categories">
-
-      <div class="section-heading reveal">
-        <div>
-          <p class="eyebrow">EXPLORE THE BAHCELIA WORLD</p>
-          <h2>Find what helps you <em>grow.</em></h2>
-          <p class="section-subtitle">
-            Thoughtful essentials for every kind of plant lover.
-          </p>
-        </div>
-
-        <a href="shop.html" class="text-link">
-          Explore the shop <span>→</span>
-        </a>
-      </div>
-
-      <div class="collection-grid" id="homeCategoryGrid">
-
-        <a href="shop.html?category=plants"
-          class="collection-card collection-tall reveal"
-          data-search="plants indoor plants outdoor plants flowers greenery botanical">
-
-          <img src="assets/indoor-plants.webp" alt="Indoor plants" loading="lazy">
-          <span class="collection-shade"></span>
-          <span class="collection-index">01 / LIVING GREEN</span>
-
-          <span class="collection-caption">
-            <strong>Plants &amp; flowers</strong>
-            <small>Bring your space to life <b>↗</b></small>
-          </span>
-        </a>
-
-        <a href="shop.html?category=pots"
-          class="collection-card reveal"
-          data-search="pots planters ceramic empty pots containers">
-
-          <img src="assets/Sunlit Indoor Botanical Display.webp" alt="Pots and planters" loading="lazy">
-          <span class="collection-shade"></span>
-          <span class="collection-index">02 / STYLE YOUR SPACE</span>
-
-          <span class="collection-caption">
-            <strong>Pots &amp; planters</strong>
-            <small>Find their perfect home <b>↗</b></small>
-          </span>
-        </a>
-
-        <a href="shop.html?category=seeds"
-          class="collection-card reveal"
-          data-search="seeds seed packets gardening grow">
-
-          <img src="assets/gardening.webp" alt="Seeds and gardening" loading="lazy">
-          <span class="collection-shade"></span>
-          <span class="collection-index">03 / START SOMETHING</span>
-
-          <span class="collection-caption">
-            <strong>Seeds</strong>
-            <small>Start with a little seed <b>↗</b></small>
-          </span>
-        </a>
-
-        <a href="shop.html?category=custom-pots"
-          class="collection-card reveal"
-          data-search="custom customised customized personalised personalized pots gifts name message">
-
-          <img src="assets/Sunlit Modern Indoor Garden.webp" alt="Customised pots" loading="lazy">
-          <span class="collection-shade"></span>
-          <span class="collection-index">04 / MADE PERSONAL</span>
-
-          <span class="collection-caption">
-            <strong>Customised pots</strong>
-            <small>A gift with your touch <b>↗</b></small>
-          </span>
-        </a>
-
-        <a href="shop.html?category=grow-bags"
-          class="collection-card reveal"
-          data-search="grow bags fabric planters growing bags gardening">
-
-          <img src="assets/gardening.webp" alt="Grow bags" loading="lazy">
-          <span class="collection-shade"></span>
-          <span class="collection-index">05 / GROW YOUR WAY</span>
-
-          <span class="collection-caption">
-            <strong>Grow bags</strong>
-            <small>Room for roots to thrive <b>↗</b></small>
-          </span>
-        </a>
-
-        <a href="shop.html?category=plant-care"
-          class="collection-card reveal"
-          data-search="plant care soil fertilizer tools sprays gardening essentials">
-
-          <img src="assets/plant-care.webp" alt="Plant care essentials" loading="lazy">
-          <span class="collection-shade"></span>
-          <span class="collection-index">06 / GROW WITH CONFIDENCE</span>
-
-          <span class="collection-caption">
-            <strong>Plant care</strong>
-            <small>Help every plant thrive <b>↗</b></small>
-          </span>
-        </a>
-
-      </div>
-
-      <p class="empty-state" id="categoryEmptyState" hidden>
-        No collections matched. Try another search.
-      </p>
-
-    </section>
-
-    <!-- FEATURED PRODUCTS -->
-    <section class="featured-section section-padding" id="shop">
-
-      <div class="section-heading reveal">
-        <div>
-          <p class="eyebrow">A FEW THINGS WE LOVE</p>
-          <h2>The green <em>edit.</em></h2>
-          <p class="section-subtitle">
-            A considered selection to make your space feel more alive.
-          </p>
-        </div>
-
-        <a href="shop.html" class="text-link">
-          Shop everything <span>→</span>
-        </a>
-      </div>
-
-      <div class="featured-grid" id="homeProductGrid">
-
-        <article class="featured-product reveal"
-          data-search="monstera deliciosa indoor plant tropical green easy care houseplant">
-
-          <a href="product.html" class="product-image">
-            <img src="assets/indoor-plants.webp" alt="Monstera Deliciosa" loading="lazy">
-            <span class="product-tag">BOTANICAL FAVOURITE</span>
-            <span class="image-arrow">↗</span>
-          </a>
-
-          <div class="product-info">
-            <div>
-              <p class="product-type">INDOOR PLANT</p>
-              <h3>Monstera Deliciosa</h3>
-              <p class="product-description">A sculptural statement for your space.</p>
-            </div>
-            <strong>Rs. 3,500</strong>
-          </div>
-
-          <button class="add-cart-button" data-product="Monstera Deliciosa" data-price="3500">
-            Add to Cart <span>+</span>
-          </button>
-        </article>
-
-        <article class="featured-product reveal"
-          data-search="indoor green collection plants houseplants curated greenery">
-
-          <a href="product.html" class="product-image">
-            <img src="assets/Sunlit Indoor Botanical Display.webp" alt="Indoor Green Collection" loading="lazy">
-            <span class="product-tag">GREEN LIVING</span>
-            <span class="image-arrow">↗</span>
-          </a>
-
-          <div class="product-info">
-            <div>
-              <p class="product-type">CURATED GREENERY</p>
-              <h3>Indoor Green Collection</h3>
-              <p class="product-description">A little collection of everyday calm.</p>
-            </div>
-            <strong>Rs. 2,800</strong>
-          </div>
-
-          <button class="add-cart-button" data-product="Indoor Green Collection" data-price="2800">
-            Add to Cart <span>+</span>
-          </button>
-        </article>
-
-        <article class="featured-product reveal"
-          data-search="botanical display natural home styling plants decor">
-
-          <a href="product.html" class="product-image">
-            <img src="assets/Sunlit Modern Indoor Garden.webp" alt="Botanical Display" loading="lazy">
-            <span class="product-tag">STUDIO PICK</span>
-            <span class="image-arrow">↗</span>
-          </a>
-
-          <div class="product-info">
-            <div>
-              <p class="product-type">HOME STYLING</p>
-              <h3>Botanical Display</h3>
-              <p class="product-description">A thoughtful finishing touch.</p>
-            </div>
-            <strong>Rs. 4,200</strong>
-          </div>
-
-          <button class="add-cart-button" data-product="Botanical Display" data-price="4200">
-            Add to Cart <span>+</span>
-          </button>
-        </article>
-
-      </div>
-
-      <p class="empty-state" id="productEmptyState" hidden>
-        No featured products matched. Try another search.
-      </p>
-
-      <p class="demo-note">Product names and prices are sample display content for now.</p>
-
-    </section>
-
-    <!-- CUSTOM POTS -->
-    <section class="custom-feature">
-
-      <div class="custom-photo">
-        <img src="assets/Sunlit Modern Indoor Garden.webp" alt="Botanical home interior" loading="lazy">
-      </div>
-
-      <div class="custom-copy reveal">
-        <p class="eyebrow light">A GIFT THAT GROWS WITH THEM</p>
-
-        <h2>Make it yours.<br>Make it <em>personal.</em></h2>
-
-        <p>
-          Choose a pot, add a name or a little message, and create something
-          made just for them.
-        </p>
-
-        <a href="shop.html?category=custom-pots" class="button button-light">
-          Discover custom pots <span>→</span>
-        </a>
-      </div>
-
-    </section>
-
-    <!-- STORY -->
-    <section class="story-section" id="story">
-
-      <div class="story-content reveal">
-        <p class="eyebrow light">OUR PHILOSOPHY</p>
-
-        <h2>Rooted in nature.<br>Made for <em>living.</em></h2>
-
-        <p>
-          Bahcelia Studio brings together a love for plants and an appreciation
-          for thoughtful design. Our world is about creating spaces that feel
-          peaceful, personal and full of life.
-        </p>
-
-        <a href="about.html" class="button button-light">
-          More about Bahcelia
-        </a>
-      </div>
-
-    </section>
-
-    <!-- PLANT CARE -->
-    <section class="care-section section-padding" id="plant-care">
-
-      <div class="care-copy reveal">
-        <p class="eyebrow">GROW WITH CONFIDENCE</p>
-
-        <h2>Every plant has<br>a story to <em>grow.</em></h2>
-
-        <p>
-          New to plant care or growing your own indoor jungle?
-          Find simple guidance to help your plants thrive.
-        </p>
-
-        <a href="plant-care.html" class="text-link">
-          Visit the plant care journal <span>→</span>
-        </a>
-      </div>
-
-      <div class="care-photo reveal">
-        <img src="assets/plant-care.webp" alt="Plant care and gardening" loading="lazy">
-      </div>
-
-    </section>
-
-    <!-- NEWSLETTER -->
-    <section class="newsletter-section" id="contact">
-
-      <div class="newsletter-inner reveal">
-        <p class="eyebrow light">A NOTE FROM NATURE</p>
-
-        <h2>Let's grow <em>together.</em></h2>
-
-        <p>Join us for plant inspiration, care notes and studio updates.</p>
-
-        <form id="newsletterForm" class="newsletter-form">
-          <label class="sr-only" for="newsletterEmail">Your email address</label>
-
-          <input
-            type="email"
-            id="newsletterEmail"
-            placeholder="Your email address"
-            required
-          >
-
-          <button type="submit">Join the garden →</button>
-        </form>
-
-        <p class="newsletter-message" id="newsletterMessage" aria-live="polite"></p>
-      </div>
-
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-
-    <div class="footer-main">
-
-      <div class="footer-brand">
-        <img src="assets/bahcelia-logo.png" alt="Bahcelia Studio">
-        <p>Where Nature Meets Design.</p>
-      </div>
-
-      <div class="footer-column">
-        <h3>Explore</h3>
-        <a href="#shop">Shop</a>
-        <a href="#categories">Collections</a>
-        <a href="about.html">Our Story</a>
-      </div>
-
-      <div class="footer-column">
-        <h3>Discover</h3>
-        <a href="plant-care.html">Plant Care</a>
-        <a href="contact.html">Contact</a>
-        <a href="faq.html">FAQs</a>
-      </div>
-
-      <div class="footer-column">
-        <h3>Your account</h3>
-        <a href="login.html" id="footerSignInLink">Sign In</a>
-        <a href="register.html" id="footerRegisterLink">Create Account</a>
-        <a href="account.html" id="footerAccountLink" hidden>My Account</a>
-        <a href="cart.html">Shopping Cart</a>
-      </div>
-
+    <div class="announcement-bar">
+        Bring a little more nature into your everyday life.
     </div>
 
-    <div class="footer-bottom">
-      <span>© <span id="currentYear"></span> Bahcelia Studio. All rights reserved.</span>
-      <span>Made with a love for nature.</span>
-    </div>
+    <!-- HEADER -->
 
-  </footer>
+    <header class="site-header">
+        <div class="header-inner">
+
+            <a href="#home" class="brand">
+                <img src="assets/bahcelia-logo.png" alt="Bahcelia Studio">
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                type="button"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="#home">Home</a>
+                <a href="#shop">Shop</a>
+                <a href="#categories">Collections</a>
+                <a href="#story">Our Story</a>
+                <a href="#plant-care">Plant Care</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+
+                <button
+                    type="button"
+                    class="header-search-button"
+                    id="headerSearchButton"
+                    aria-label="Open search"
+                >
+                    <span class="search-icon"></span>
+                    <span>Search</span>
+                </button>
+
+                <a href="login.html" class="header-link" id="signInLink">
+                    Sign In
+                </a>
+
+                <a href="register.html" class="header-link" id="registerLink">
+                    Create Account
+                </a>
+
+                <a
+                    href="account.html"
+                    class="header-link header-profile-link"
+                    id="accountLink"
+                    hidden
+                >
+                    My Profile
+                </a>
+
+                <a href="cart.html" class="cart-link">
+                    Cart 🛒 <span id="cartCount">0</span>
+                </a>
+
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero-section" id="home">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content reveal">
+
+                <p class="eyebrow light">
+                    THE ART OF LIVING WITH PLANTS
+                </p>
+
+                <h1>
+                    Make room<br>for <em>nature.</em>
+                </h1>
+
+                <p class="hero-description">
+                    From seeds and beautiful plants to personalised pots and growing
+                    essentials, discover everything you need to bring your green ideas to life.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#categories" class="button button-light">
+                        Explore our collections
+                    </a>
+
+                    <a href="#story" class="hero-text-link">
+                        Discover our story <span>→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-caption">
+                <span>01 / 04</span>
+                <span>Nature, thoughtfully curated.</span>
+            </div>
+
+        </section>
+
+        <!-- HOMEPAGE SEARCH -->
+
+        <section class="search-section" id="homeSearchSection">
+
+            <div class="search-wrap reveal">
+
+                <p class="eyebrow">FIND YOUR NEXT FAVOURITE</p>
+
+                <h2>A little something <em>green.</em></h2>
+
+                <p class="search-intro">
+                    Search plants, pots, seeds and everything in between.
+                </p>
+
+                <form id="homeSearchForm" class="home-search-form" role="search">
+
+                    <span class="search-icon large" aria-hidden="true"></span>
+
+                    <label class="sr-only" for="homeSearchInput">
+                        Search collections and products
+                    </label>
+
+                    <input
+                        id="homeSearchInput"
+                        type="search"
+                        placeholder="Try indoor plants, pots or seeds..."
+                        autocomplete="off"
+                    >
+
+                    <button type="submit">
+                        Search <span>→</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clearHomeSearch"
+                        class="clear-search"
+                        aria-label="Clear search"
+                        hidden
+                    >
+                        ×
+                    </button>
+
+                </form>
+
+                <div class="search-suggestions">
+
+                    <span>Popular:</span>
+
+                    <button
+                        type="button"
+                        class="search-chip"
+                        data-search-term="indoor plants"
+                    >
+                        Indoor plants
+                    </button>
+
+                    <button
+                        type="button"
+                        class="search-chip"
+                        data-search-term="pots"
+                    >
+                        Pots
+                    </button>
+
+                    <button
+                        type="button"
+                        class="search-chip"
+                        data-search-term="plant care"
+                    >
+                        Plant care
+                    </button>
+
+                    <button
+                        type="button"
+                        class="search-chip"
+                        data-search-term="custom pots"
+                    >
+                        Custom pots
+                    </button>
+
+                </div>
+
+                <p
+                    id="searchResultsMessage"
+                    class="search-results-message"
+                    aria-live="polite"
+                ></p>
+
+            </div>
+
+        </section>
+
+        <!-- COLLECTIONS -->
+
+        <section class="collections-section section-padding" id="categories">
+
+            <div class="section-heading reveal">
+
+                <div>
+                    <p class="eyebrow">EXPLORE THE BAHCELIA WORLD</p>
+
+                    <h2>Find what helps you <em>grow.</em></h2>
+
+                    <p class="section-subtitle">
+                        Thoughtful essentials for every kind of plant lover.
+                    </p>
+                </div>
+
+                <a href="shop.html" class="text-link">
+                    Explore the shop <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="collection-grid" id="homeCategoryGrid">
+
+                <a
+                    href="shop.html?category=plants"
+                    class="collection-card collection-tall reveal"
+                    data-search="plants indoor plants outdoor plants flowers greenery botanical"
+                >
+                    <img src="assets/indoor-plants.webp" alt="Indoor plants" loading="lazy">
+
+                    <span class="collection-shade"></span>
+                    <span class="collection-index">01 / LIVING GREEN</span>
+
+                    <span class="collection-caption">
+                        <strong>Plants &amp; flowers</strong>
+                        <small>Bring your space to life <b>↗</b></small>
+                    </span>
+                </a>
+
+                <a
+                    href="shop.html?category=pots"
+                    class="collection-card reveal"
+                    data-search="pots planters ceramic empty pots containers"
+                >
+                    <img src="assets/Sunlit Indoor Botanical Display.webp" alt="Pots and planters" loading="lazy">
+
+                    <span class="collection-shade"></span>
+                    <span class="collection-index">02 / STYLE YOUR SPACE</span>
+
+                    <span class="collection-caption">
+                        <strong>Pots &amp; planters</strong>
+                        <small>Find their perfect home <b>↗</b></small>
+                    </span>
+                </a>
+
+                <a
+                    href="shop.html?category=seeds"
+                    class="collection-card reveal"
+                    data-search="seeds seed packets gardening grow"
+                >
+                    <img src="assets/gardening.webp" alt="Seeds and gardening" loading="lazy">
+
+                    <span class="collection-shade"></span>
+                    <span class="collection-index">03 / START SOMETHING</span>
+
+                    <span class="collection-caption">
+                        <strong>Seeds</strong>
+                        <small>Start with a little seed <b>↗</b></small>
+                    </span>
+                </a>
+
+                <a
+                    href="shop.html?category=custom-pots"
+                    class="collection-card reveal"
+                    data-search="custom customised customized personalised personalized pots gifts name message"
+                >
+                    <img src="assets/Sunlit Modern Indoor Garden.webp" alt="Customised pots" loading="lazy">
+
+                    <span class="collection-shade"></span>
+                    <span class="collection-index">04 / MADE PERSONAL</span>
+
+                    <span class="collection-caption">
+                        <strong>Customised pots</strong>
+                        <small>A gift with your touch <b>↗</b></small>
+                    </span>
+                </a>
+
+                <a
+                    href="shop.html?category=grow-bags"
+                    class="collection-card reveal"
+                    data-search="grow bags fabric planters growing bags gardening"
+                >
+                    <img src="assets/gardening.webp" alt="Grow bags" loading="lazy">
+
+                    <span class="collection-shade"></span>
+                    <span class="collection-index">05 / GROW YOUR WAY</span>
+
+                    <span class="collection-caption">
+                        <strong>Grow bags</strong>
+                        <small>Room for roots to thrive <b>↗</b></small>
+                    </span>
+                </a>
+
+                <a
+                    href="shop.html?category=plant-care"
+                    class="collection-card reveal"
+                    data-search="plant care soil fertilizer tools sprays gardening essentials"
+                >
+                    <img src="assets/plant-care.webp" alt="Plant care essentials" loading="lazy">
+
+                    <span class="collection-shade"></span>
+                    <span class="collection-index">06 / GROW WITH CONFIDENCE</span>
+
+                    <span class="collection-caption">
+                        <strong>Plant care</strong>
+                        <small>Help every plant thrive <b>↗</b></small>
+                    </span>
+                </a>
+
+            </div>
+
+            <p class="empty-state" id="categoryEmptyState" hidden>
+                No collections matched. Try another search.
+            </p>
+
+        </section>
+
+        <!-- FEATURED PRODUCTS -->
+
+        <section class="featured-section section-padding" id="shop">
+
+            <div class="section-heading reveal">
+
+                <div>
+                    <p class="eyebrow">A FEW THINGS WE LOVE</p>
+
+                    <h2>The green <em>edit.</em></h2>
+
+                    <p class="section-subtitle">
+                        A considered selection to make your space feel more alive.
+                    </p>
+                </div>
+
+                <a href="shop.html" class="text-link">
+                    Shop everything <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="featured-grid" id="homeProductGrid">
+
+                <article
+                    class="featured-product reveal"
+                    data-search="monstera deliciosa indoor plant tropical green easy care houseplant"
+                >
+                    <a href="product.html" class="product-image">
+
+                        <img src="assets/indoor-plants.webp" alt="Monstera Deliciosa" loading="lazy">
+
+                        <span class="product-tag">BOTANICAL FAVOURITE</span>
+                        <span class="image-arrow">↗</span>
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <div>
+                            <p class="product-type">INDOOR PLANT</p>
+                            <h3>Monstera Deliciosa</h3>
+                            <p class="product-description">
+                                A sculptural statement for your space.
+                            </p>
+                        </div>
+
+                        <strong>Rs. 3,500</strong>
+
+                    </div>
+
+                    <button
+                        class="add-cart-button"
+                        data-product="Monstera Deliciosa"
+                        data-price="3500"
+                    >
+                        Add to Cart <span>+</span>
+                    </button>
+
+                </article>
+
+                <article
+                    class="featured-product reveal"
+                    data-search="indoor green collection plants houseplants curated greenery"
+                >
+                    <a href="product.html" class="product-image">
+
+                        <img src="assets/Sunlit Indoor Botanical Display.webp" alt="Indoor Green Collection" loading="lazy">
+
+                        <span class="product-tag">GREEN LIVING</span>
+                        <span class="image-arrow">↗</span>
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <div>
+                            <p class="product-type">CURATED GREENERY</p>
+                            <h3>Indoor Green Collection</h3>
+                            <p class="product-description">
+                                A little collection of everyday calm.
+                            </p>
+                        </div>
+
+                        <strong>Rs. 2,800</strong>
+
+                    </div>
+
+                    <button
+                        class="add-cart-button"
+                        data-product="Indoor Green Collection"
+                        data-price="2800"
+                    >
+                        Add to Cart <span>+</span>
+                    </button>
+
+                </article>
+
+                <article
+                    class="featured-product reveal"
+                    data-search="botanical display natural home styling plants decor"
+                >
+                    <a href="product.html" class="product-image">
+
+                        <img src="assets/Sunlit Modern Indoor Garden.webp" alt="Botanical Display" loading="lazy">
+
+                        <span class="product-tag">STUDIO PICK</span>
+                        <span class="image-arrow">↗</span>
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <div>
+                            <p class="product-type">HOME STYLING</p>
+                            <h3>Botanical Display</h3>
+                            <p class="product-description">
+                                A thoughtful finishing touch.
+                            </p>
+                        </div>
+
+                        <strong>Rs. 4,200</strong>
+
+                    </div>
+
+                    <button
+                        class="add-cart-button"
+                        data-product="Botanical Display"
+                        data-price="4200"
+                    >
+                        Add to Cart <span>+</span>
+                    </button>
+
+                </article>
+
+            </div>
+
+            <p class="empty-state" id="productEmptyState" hidden>
+                No featured products matched. Try another search.
+            </p>
+
+            <p class="demo-note">
+                Product names and prices are sample display content for now.
+            </p>
+
+        </section>
+
+        <!-- CUSTOM POTS -->
+
+        <section class="custom-feature">
+
+            <div class="custom-photo">
+                <img src="assets/Sunlit Modern Indoor Garden.webp" alt="Botanical home interior" loading="lazy">
+            </div>
+
+            <div class="custom-copy reveal">
+
+                <p class="eyebrow light">A GIFT THAT GROWS WITH THEM</p>
+
+                <h2>
+                    Make it yours.<br>Make it <em>personal.</em>
+                </h2>
+
+                <p>
+                    Choose a pot, add a name or a little message, and create something
+                    made just for them.
+                </p>
+
+                <a href="shop.html?category=custom-pots" class="button button-light">
+                    Discover custom pots <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- STORY -->
+
+        <section class="story-section" id="story">
+
+            <div class="story-content reveal">
+
+                <p class="eyebrow light">OUR PHILOSOPHY</p>
+
+                <h2>
+                    Rooted in nature.<br>Made for <em>living.</em>
+                </h2>
+
+                <p>
+                    Bahcelia Studio brings together a love for plants and an appreciation
+                    for thoughtful design. Our world is about creating spaces that feel
+                    peaceful, personal and full of life.
+                </p>
+
+                <a href="about.html" class="button button-light">
+                    More about Bahcelia
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- PLANT CARE -->
+
+        <section class="care-section section-padding" id="plant-care">
+
+            <div class="care-copy reveal">
+
+                <p class="eyebrow">GROW WITH CONFIDENCE</p>
+
+                <h2>
+                    Every plant has<br>a story to <em>grow.</em>
+                </h2>
+
+                <p>
+                    New to plant care or growing your own indoor jungle?
+                    Find simple guidance to help your plants thrive.
+                </p>
+
+                <a href="plant-care.html" class="text-link">
+                    Visit the plant care journal <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="care-photo reveal">
+                <img src="assets/plant-care.webp" alt="Plant care and gardening" loading="lazy">
+            </div>
+
+        </section>
+
+        <!-- NEWSLETTER -->
+
+        <section class="newsletter-section" id="contact">
+
+            <div class="newsletter-inner reveal">
+
+                <p class="eyebrow light">A NOTE FROM NATURE</p>
+
+                <h2>Let's grow <em>together.</em></h2>
+
+                <p>
+                    Join us for plant inspiration, care notes and studio updates.
+                </p>
+
+                <form id="newsletterForm" class="newsletter-form">
+
+                    <label class="sr-only" for="newsletterEmail">
+                        Your email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="newsletterEmail"
+                        placeholder="Your email address"
+                        required
+                    >
+
+                    <button type="submit">
+                        Join the garden →
+                    </button>
+
+                </form>
+
+                <p
+                    class="newsletter-message"
+                    id="newsletterMessage"
+                    aria-live="polite"
+                ></p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <img src="assets/bahcelia-logo.png" alt="Bahcelia Studio">
+                <p>Where Nature Meets Design.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <a href="#shop">Shop</a>
+                <a href="#categories">Collections</a>
+                <a href="about.html">Our Story</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Discover</h3>
+                <a href="plant-care.html">Plant Care</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Your account</h3>
+
+                <a href="login.html" id="footerSignInLink">
+                    Sign In
+                </a>
+
+                <a href="register.html" id="footerRegisterLink">
+                    Create Account
+                </a>
+
+                <a href="account.html" id="footerAccountLink" hidden>
+                    My Profile
+                </a>
+
+                <a href="cart.html">
+                    Shopping Cart
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>
+                © <span id="currentYear"></span> Bahcelia Studio. All rights reserved.
+            </span>
+
+            <span>Made with a love for nature.</span>
+
+        </div>
+
+    </footer>
 
 </div>
+
+<!-- SCRIPTS -->
 
 <script src="js/main.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

@@ -1,5 +1,7 @@
 
-// BAHCELIA STUDIO - AUTHENTICATION HELPERS
+/* =========================================
+   BAHCELIA STUDIO - AUTHENTICATION HELPERS
+========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
     const sb = window.bahceliaSupabase;
@@ -9,7 +11,6 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    // Get currently logged-in user
     async function getCurrentUser() {
         const { data, error } = await sb.auth.getUser();
 
@@ -21,13 +22,12 @@ document.addEventListener("DOMContentLoaded", () => {
         return data.user || null;
     }
 
-    // Get user's profile from Supabase
     async function getUserProfile(userId) {
         if (!userId) return null;
 
         const { data, error } = await sb
             .from("profiles")
-            .select("id, full_name, role, phone, address")
+            .select("id, full_name, role, phone, address, avatar_url")
             .eq("id", userId)
             .single();
 
@@ -39,7 +39,6 @@ document.addEventListener("DOMContentLoaded", () => {
         return data;
     }
 
-    // Protect customer-only pages
     async function requireCustomer() {
         const user = await getCurrentUser();
 
@@ -58,7 +57,6 @@ document.addEventListener("DOMContentLoaded", () => {
         return { user, profile };
     }
 
-    // Logout current user
     async function logout() {
         const { error } = await sb.auth.signOut();
 
@@ -71,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
         window.location.replace("login.html");
     }
 
-    // Attach logout to all logout buttons
+    // Attach logout to any page containing this button.
     document.querySelectorAll("#logoutButton").forEach(button => {
         button.addEventListener("click", event => {
             event.preventDefault();
@@ -79,7 +77,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Make helpers available to other frontend scripts
     window.BAHCELIA_AUTH = {
         getCurrentUser,
         getUserProfile,

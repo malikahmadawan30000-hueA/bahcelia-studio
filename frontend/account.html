@@ -1,0 +1,884 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#18382d">
+    <title>My Account | Bahcelia Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        [hidden] { display: none !important; }
+
+        :root {
+            --green: #18382d;
+            --green-light: #315c43;
+            --muted: #718075;
+            --bg: #f6f8f4;
+            --border: #e3e9e1;
+        }
+
+        .account-page {
+            min-height: 75vh;
+            padding: 50px 5%;
+            background: var(--bg);
+        }
+
+        .account-container {
+            max-width: 1160px;
+            margin: auto;
+        }
+
+        .account-heading h1 {
+            font: 600 clamp(2rem, 5vw, 3rem) 'Playfair Display', serif;
+            color: var(--green);
+            margin: 8px 0;
+        }
+
+        .account-heading p,
+        .panel-intro {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .account-welcome {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .welcome-user {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .account-avatar {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: #e7eee7;
+            color: var(--green);
+            display: grid;
+            place-items: center;
+            font-size: 1.6rem;
+            overflow: hidden;
+            border: 2px solid #dce8dc;
+        }
+
+        .account-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .welcome-user strong {
+            display: block;
+            color: var(--green);
+            font-size: 1.1rem;
+        }
+
+        .welcome-user small {
+            color: var(--muted);
+        }
+
+        .role-pill {
+            background: #e8f0e8;
+            color: var(--green-light);
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: .8rem;
+            font-weight: 700;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 22px 0 28px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            background: #edf3ed;
+            border-radius: 11px;
+            font-size: 1.3rem;
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 1.5rem;
+            color: var(--green);
+        }
+
+        .stat-card span {
+            color: var(--muted);
+            font-size: .82rem;
+        }
+
+        .account-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 5px 2px 14px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .account-tab {
+            border: 0;
+            background: transparent;
+            color: #5e6e62;
+            padding: 12px 18px;
+            border-radius: 9px;
+            font: 600 .9rem 'DM Sans', sans-serif;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .account-tab:hover {
+            background: #edf3ed;
+        }
+
+        .account-tab[aria-selected="true"] {
+            background: var(--green);
+            color: white;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 18px;
+        }
+
+        .panel h2 {
+            font: 600 1.5rem 'Playfair Display', serif;
+            color: var(--green);
+            margin: 0 0 8px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .text-button {
+            border: 0;
+            background: none;
+            color: var(--green-light);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .empty-state,
+        .orders-message {
+            padding: 28px 18px;
+            text-align: center;
+            border: 1px dashed #ccd8cc;
+            border-radius: 12px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .empty-state strong,
+        .orders-message strong {
+            display: block;
+            color: var(--green);
+            margin-bottom: 5px;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .toolbar input,
+        .toolbar select,
+        .form-control,
+        .track-form input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d7e0d7;
+            border-radius: 8px;
+            background: white;
+            font: inherit;
+        }
+
+        .toolbar input {
+            flex: 1 1 220px;
+        }
+
+        .toolbar select {
+            width: auto;
+        }
+
+        .order-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .order-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 17px;
+            background: #fbfcfa;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .order-number {
+            font-weight: 700;
+            color: var(--green);
+            overflow-wrap: anywhere;
+        }
+
+        .order-date {
+            color: var(--muted);
+            font-size: .82rem;
+            margin-top: 5px;
+        }
+
+        .order-badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 30px;
+            background: #edf1ed;
+            color: #526357;
+            font-size: .75rem;
+            font-weight: 700;
+        }
+
+        .order-badge.pending {
+            background: #fff3d9;
+            color: #8a5a08;
+        }
+
+        .order-badge.delivered {
+            background: #e4f3e7;
+            color: #28663a;
+        }
+
+        .order-badge.cancelled {
+            background: #f9e8e6;
+            color: #a33b32;
+        }
+
+        .order-content {
+            padding: 18px;
+        }
+
+        .order-product {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 7px 0;
+            color: #405246;
+        }
+
+        .order-product small {
+            display: block;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-top: 1px solid var(--border);
+            margin-top: 14px;
+            padding-top: 14px;
+        }
+
+        .order-total {
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        .button-primary,
+        .button-secondary,
+        .logout-button {
+            border: 0;
+            border-radius: 8px;
+            padding: 11px 16px;
+            font: 700 .9rem 'DM Sans', sans-serif;
+            cursor: pointer;
+        }
+
+        .button-primary {
+            background: var(--green);
+            color: white;
+        }
+
+        .button-primary:hover {
+            background: var(--green-light);
+        }
+
+        .button-secondary {
+            background: #edf3ed;
+            color: var(--green);
+        }
+
+        .button-secondary:hover {
+            background: #dfeade;
+        }
+
+        .button-primary:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .track-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .track-form input {
+            flex: 1 1 250px;
+        }
+
+        .tracking-summary {
+            padding: 16px;
+            background: #f7faf6;
+            border-radius: 10px;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 25px 0 10px 8px;
+            padding-left: 26px;
+        }
+
+        .timeline:before {
+            content: "";
+            position: absolute;
+            left: 7px;
+            top: 8px;
+            bottom: 10px;
+            width: 2px;
+            background: #dce6dc;
+        }
+
+        .timeline-step {
+            position: relative;
+            padding: 0 0 23px 10px;
+            color: #849087;
+        }
+
+        .timeline-step:before {
+            content: "";
+            position: absolute;
+            left: -25px;
+            top: 3px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #dce6dc;
+            border: 2px solid white;
+        }
+
+        .timeline-step.done {
+            color: var(--green);
+        }
+
+        .timeline-step.done:before {
+            background: #477b55;
+        }
+
+        .timeline-step small {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+        }
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 190px 1fr;
+            gap: 25px;
+        }
+
+        .profile-photo-area {
+            text-align: center;
+        }
+
+        .profile-photo-area .account-avatar {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 14px;
+            font-size: 2.5rem;
+        }
+
+        .avatar-upload-label {
+            display: inline-block;
+            padding: 9px 13px;
+            background: #edf3ed;
+            color: var(--green);
+            border-radius: 7px;
+            font-size: .84rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .avatar-help,
+        .form-note {
+            color: var(--muted);
+            font-size: .8rem;
+            line-height: 1.5;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 18px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            color: #34483b;
+            font-size: .9rem;
+            font-weight: 700;
+        }
+
+        .form-control[readonly] {
+            background: #f3f6f2;
+            color: var(--muted);
+        }
+
+        .account-status {
+            margin-top: 12px;
+            font-size: .9rem;
+        }
+
+        .account-status.success {
+            color: #287343;
+        }
+
+        .account-status.error {
+            color: #b3261e;
+        }
+
+        .logout-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-top: 1px solid var(--border);
+            margin-top: 22px;
+            padding-top: 18px;
+        }
+
+        .logout-button {
+            background: #f6eae7;
+            color: #814b3d;
+        }
+
+        @media(max-width: 720px) {
+            .account-page {
+                padding: 35px 4%;
+            }
+
+            .stats-grid {
+                gap: 8px;
+            }
+
+            .stat-card {
+                padding: 12px;
+                gap: 7px;
+            }
+
+            .stat-card strong {
+                font-size: 1.2rem;
+            }
+
+            .stat-card span {
+                font-size: .7rem;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-photo-area {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                text-align: left;
+                flex-wrap: wrap;
+            }
+
+            .profile-photo-area .account-avatar {
+                width: 75px;
+                height: 75px;
+                margin: 0;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 390px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .account-tab {
+                padding: 10px 12px;
+                font-size: .82rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="index.html" class="brand">
+            <img src="assets/bahcelia-logo.png" alt="Bahcelia Studio">
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="index.html#categories">Collections</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="cart.html" class="cart-link">Cart 🛒</a>
+        </div>
+    </div>
+</header>
+
+<main class="account-page">
+    <div class="account-container">
+
+        <div class="account-heading">
+            <p>YOUR BAHCELIA SPACE</p>
+            <h1>My Account</h1>
+            <p>Your plants, purchases and account details — all in one place.</p>
+        </div>
+
+        <div class="account-welcome">
+            <div class="welcome-user">
+                <div class="account-avatar">
+                    <span id="avatarInitial">B</span>
+                    <img id="avatarImage" src="" alt="Profile photo" hidden>
+                </div>
+
+                <div>
+                    <strong id="profileName">Loading...</strong>
+                    <small id="profileEmail">Please wait</small>
+                </div>
+            </div>
+
+            <span class="role-pill">Customer Account</span>
+        </div>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🛍️</div>
+                <div>
+                    <strong id="totalOrders">—</strong>
+                    <span>Total Orders</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🚚</div>
+                <div>
+                    <strong id="activeOrders">—</strong>
+                    <span>Active Orders</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✓</div>
+                <div>
+                    <strong id="deliveredOrders">—</strong>
+                    <span>Delivered</span>
+                </div>
+            </div>
+        </section>
+
+        <nav class="account-tabs" role="tablist">
+            <button class="account-tab" type="button" role="tab"
+                aria-selected="true" data-tab="overview">
+                Overview
+            </button>
+
+            <button class="account-tab" type="button" role="tab"
+                aria-selected="false" data-tab="orders">
+                My Orders
+            </button>
+
+            <button class="account-tab" type="button" role="tab"
+                aria-selected="false" data-tab="track">
+                Track Order
+            </button>
+
+            <button class="account-tab" type="button" role="tab"
+                aria-selected="false" data-tab="profile">
+                Edit Profile
+            </button>
+        </nav>
+
+        <!-- OVERVIEW TAB -->
+
+        <section class="tab-panel" id="panel-overview">
+            <div class="panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Welcome to Bahcelia</h2>
+                        <p class="panel-intro">Your recent shopping activity.</p>
+                    </div>
+
+                    <button class="text-button" type="button"
+                        data-open-tab="orders">
+                        View all orders →
+                    </button>
+                </div>
+
+                <div id="recentOrders">
+                    <div class="orders-message">Loading recent activity...</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Quick Actions</h2>
+                <p class="panel-intro">Manage your account easily.</p>
+
+                <div class="toolbar">
+                    <button class="button-secondary" type="button"
+                        data-open-tab="profile">
+                        ✎ Edit Profile
+                    </button>
+
+                    <button class="button-secondary" type="button"
+                        data-open-tab="orders">
+                        ▤ My Orders
+                    </button>
+
+                    <button class="button-secondary" type="button"
+                        data-open-tab="track">
+                        ↗ Track Order
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ORDERS TAB -->
+
+        <section class="tab-panel" id="panel-orders" hidden>
+            <div class="panel">
+                <h2>My Orders</h2>
+                <p class="panel-intro">
+                    View your purchased products, order totals and payment status.
+                </p>
+
+                <div class="toolbar">
+                    <input type="search" id="orderSearch"
+                        placeholder="Search by order ID or product...">
+
+                    <select id="orderStatusFilter">
+                        <option value="all">All Orders</option>
+                        <option value="active">Active</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="order-list" id="ordersContainer">
+                    <div class="orders-message">Loading your orders...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRACKING TAB -->
+
+        <section class="tab-panel" id="panel-track" hidden>
+            <div class="panel">
+                <h2>Track Your Order</h2>
+
+                <p class="panel-intro">
+                    Enter your order ID to check its latest recorded status.
+                </p>
+
+                <form class="track-form" id="trackOrderForm">
+                    <input type="text" id="trackOrderId"
+                        placeholder="Enter your order ID" required>
+
+                    <button class="button-primary" type="submit">
+                        Track Order
+                    </button>
+                </form>
+
+                <p class="form-note">
+                    Tracking displays the status saved in your Bahcelia order.
+                    Live courier GPS tracking is not currently available.
+                </p>
+
+                <div id="trackingResult"></div>
+            </div>
+        </section>
+
+        <!-- EDIT PROFILE TAB -->
+
+        <section class="tab-panel" id="panel-profile" hidden>
+            <div class="panel">
+                <h2>Edit Profile</h2>
+
+                <p class="panel-intro">
+                    Update your personal information and profile photo.
+                </p>
+
+                <div class="profile-layout">
+
+                    <div class="profile-photo-area">
+                        <div class="account-avatar">
+                            <span id="profileAvatarInitial">B</span>
+                            <img id="profileAvatarImage" src=""
+                                alt="Profile photo" hidden>
+                        </div>
+
+                        <div>
+                            <label for="avatarInput" class="avatar-upload-label">
+                                Change Profile Photo
+                            </label>
+
+                            <input type="file" id="avatarInput"
+                                accept="image/jpeg,image/png,image/webp" hidden>
+
+                            <p class="avatar-help">
+                                JPG, PNG or WEBP. Maximum 5 MB.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form id="accountForm">
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="accountFullName">Full Name</label>
+                                <input class="form-control" type="text"
+                                    id="accountFullName" maxlength="50" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="accountEmail">Email Address</label>
+                                <input class="form-control" type="email"
+                                    id="accountEmail" readonly>
+                                <p class="form-note">
+                                    Email is managed through your login account.
+                                </p>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="accountPhone">Phone Number</label>
+                                <input class="form-control" type="tel"
+                                    id="accountPhone" maxlength="20">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="accountAddress">Address</label>
+                                <textarea class="form-control"
+                                    id="accountAddress" maxlength="200"
+                                    rows="3"></textarea>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="button-primary"
+                            id="accountSaveButton">
+                            Save Changes
+                        </button>
+
+                        <p class="account-status" id="accountStatus"
+                            aria-live="polite"></p>
+                    </form>
+
+                </div>
+
+                <div class="logout-area">
+                    <span class="form-note">
+                        Keep your account details up to date.
+                    </span>
+
+                    <button type="button" class="logout-button"
+                        id="logoutButton">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> Bahcelia Studio. All rights reserved.</span>
+        <a href="index.html">Back to Home</a>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js" defer></script>
+<script src="js/auth.js" defer></script>
+<script src="js/account.js" defer></script>
+
+</body>
+</html>
