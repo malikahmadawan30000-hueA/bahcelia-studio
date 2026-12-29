@@ -134,25 +134,5 @@ document.addEventListener("DOMContentLoaded", () => {
         window.setTimeout(() => input.focus(), 350);
     });
 
-    /* MOBILE NAVIGATION */
-
-    const menuToggle = document.getElementById("menuToggle");
-    const mainNav = document.getElementById("mainNav");
-
-    menuToggle?.addEventListener("click", () => {
-        if (!mainNav) return;
-
-        const opened = mainNav.classList.toggle("nav-open");
-        menuToggle.setAttribute("aria-expanded", String(opened));
-    });
-
-    mainNav?.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-            mainNav.classList.remove("nav-open");
-            menuToggle?.setAttribute("aria-expanded", "false");
-        });
-    });
-
-    /* Initial state */
     filterItems();
 });

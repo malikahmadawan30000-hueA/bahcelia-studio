@@ -1,0 +1,468 @@
+﻿
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --forest: #244B3C;
+    --deep-green: #18382D;
+    --sage: #A8B5A0;
+    --cream: #F7F5EF;
+    --white: #FFFFFF;
+    --brown: #A68B70;
+    --red: #D93636;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--deep-green);
+    font-size: 16px;
+}
+
+/* HEADER */
+
+.top-header {
+    min-height: 88px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    border-bottom: 1px solid #E9ECE7;
+}
+
+/* BRAND LOGO */
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--forest);
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream);
+    border: 1px solid #DDE5DA;
+    border-radius: 50%;
+    padding: 7px;
+}
+
+.brand-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.brand-name {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.1;
+}
+
+.brand-name small {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-align: center;
+    margin-top: 5px;
+    color: var(--brown);
+}
+
+/* HOME LINK */
+
+.back-link {
+    text-decoration: none;
+    color: var(--forest);
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.back-link:hover {
+    color: var(--brown);
+}
+
+.back-link span {
+    margin-right: 5px;
+}
+
+/* MAIN LAYOUT */
+
+.register-container {
+    min-height: calc(100vh - 88px);
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    padding: 35px;
+    gap: 35px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+/* GARDENING PANEL */
+
+.garden-panel {
+    position: relative;
+    min-height: 780px;
+    border-radius: 18px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(15, 42, 30, 0.88),
+            rgba(15, 42, 30, 0.12)
+        ),
+        url('../assets/gardening.webp');
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: flex-end;
+}
+
+.garden-content {
+    position: relative;
+    z-index: 2;
+    padding: 55px;
+    color: var(--white);
+    max-width: 600px;
+}
+
+.eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--sage);
+    margin-bottom: 18px;
+}
+
+.garden-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 4vw, 58px);
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.garden-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #F0F0E8;
+    max-width: 420px;
+}
+
+.garden-divider {
+    width: 65px;
+    height: 2px;
+    background: var(--sage);
+    margin: 28px 0 20px;
+}
+
+.garden-tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-style: italic;
+}
+
+/* FORM PANEL */
+
+.form-panel {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 35px 25px;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 600px;
+}
+
+.form-heading {
+    margin-bottom: 30px;
+}
+
+.form-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    margin-bottom: 10px;
+    color: var(--deep-green);
+}
+
+.form-heading p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #69756C;
+}
+
+/* INPUT FIELDS */
+
+.form-group {
+    margin-bottom: 21px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: var(--deep-green);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 15px 16px;
+    min-height: 54px;
+    border: 1px solid #D8DED6;
+    border-radius: 8px;
+    background: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    color: var(--deep-green);
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.form-group textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(36, 75, 60, 0.09);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #A0A9A1;
+}
+
+/* VALIDATION */
+
+.form-group input.invalid,
+.form-group textarea.invalid {
+    border-color: var(--red);
+}
+
+.form-group input.valid,
+.form-group textarea.valid {
+    border-color: var(--forest);
+}
+
+.error-message {
+    display: block;
+    color: var(--red);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.field-hint {
+    display: block;
+    margin-top: 7px;
+    font-size: 13px;
+    color: #78847A;
+}
+
+/* PHONE */
+
+.phone-group {
+    display: grid;
+    grid-template-columns: 125px 1fr;
+    gap: 10px;
+}
+
+/* ADDRESS COUNTER */
+
+.address-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 7px;
+    color: #78847A;
+    font-size: 13px;
+}
+
+#addressCounter {
+    font-weight: 600;
+}
+
+/* PASSWORD */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 75px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--forest);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.password-checklist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.password-checklist p {
+    font-size: 13px;
+    color: var(--red);
+}
+
+.password-checklist p.checked {
+    color: #26834B;
+}
+
+/* REGISTER BUTTON */
+
+.register-button {
+    width: 100%;
+    min-height: 57px;
+    border: none;
+    border-radius: 8px;
+    background: var(--forest);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.25s ease;
+}
+
+.register-button:hover {
+    background: var(--deep-green);
+    transform: translateY(-2px);
+}
+
+/* STATUS AND LOGIN */
+
+.form-status {
+    font-size: 14px;
+    margin-top: 12px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.login-text {
+    text-align: center;
+    font-size: 15px;
+    margin-top: 24px;
+    color: #69756C;
+}
+
+.login-text a {
+    color: var(--forest);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .register-container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .garden-panel {
+        min-height: 400px;
+    }
+
+    .garden-content {
+        padding: 35px;
+    }
+
+    .form-panel {
+        padding: 25px 10px;
+    }
+}
+
+@media (max-width: 550px) {
+    .top-header {
+        min-height: 75px;
+        padding: 0 5%;
+    }
+
+    .brand-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .brand-name {
+        font-size: 20px;
+    }
+
+    .brand-name small {
+        font-size: 9px;
+        letter-spacing: 4px;
+    }
+
+    .back-link {
+        font-size: 13px;
+    }
+
+    .register-container {
+        padding: 12px;
+        gap: 20px;
+    }
+
+    .garden-panel {
+        min-height: 330px;
+    }
+
+    .garden-content {
+        padding: 25px;
+    }
+
+    .garden-content h1 {
+        font-size: 36px;
+    }
+
+    .garden-content p {
+        font-size: 15px;
+    }
+
+    .form-heading h2 {
+        font-size: 34px;
+    }
+
+    .password-checklist {
+        grid-template-columns: 1fr;
+    }
+
+    .phone-group {
+        grid-template-columns: 105px 1fr;
+    }
+}

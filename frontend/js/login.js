@@ -183,7 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "success"
             );
 
-            window.location.replace("index.html");
+            window.location.replace(new URLSearchParams(location.search).get("next") === "cart" ? "cart.html" : "index.html");
 
         } catch (error) {
 
@@ -214,6 +214,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Form submission
     form.addEventListener("submit", loginUser);
+
+    const forgot = document.createElement("button");
+    forgot.type = "button";
+    forgot.textContent = "Forgot password?";
+    forgot.style.cssText = "background:none;border:0;text-decoration:underline;cursor:pointer;padding:12px 0;font:inherit";
+    form.append(forgot);
+    forgot.addEventListener("click", async () => {
+        if (!validateEmail()) return email.focus();
+        const { error } = await sb.auth.resetPasswordForEmail(email.value.trim().toLowerCase(), {
+            redirectTo: new URL("reset-password.html", location.href).href
+        });
+        showStatus(error ? error.message : "If this email is registered, a reset link has been sent.", error ? "error" : "success");
+    });
 
     console.log("Bahcelia email and password login initialized.");
 

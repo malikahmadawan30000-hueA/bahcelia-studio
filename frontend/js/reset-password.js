@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const strongPassword =
             password.length >= 8 &&
-            password.length <= 12 &&
+            password.length <= 72 &&
             /[a-z]/.test(password) &&
             /[A-Z]/.test(password) &&
             /[0-9]/.test(password) &&
@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (!strongPassword) {
             newError.textContent =
-                "Use 8–12 characters with lowercase, uppercase, number and special character.";
+                "Use at least 8 characters with lowercase, uppercase, number and special character.";
             return;
         }
 

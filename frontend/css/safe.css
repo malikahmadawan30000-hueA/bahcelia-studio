@@ -1,0 +1,11 @@
+html{-webkit-text-size-adjust:100%}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);overflow-wrap:break-word}
+img{max-width:100%}
+header{padding-top:env(safe-area-inset-top)}
+footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.panel{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.bahcelia-search,.bahcelia-quick-links{display:none!important}
+@media(max-width:850px){input,select,textarea{font-size:16px!important}
+body .bottom{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+body:has(.bottom){padding-bottom:calc(56px + env(safe-area-inset-bottom))}}
+img[src*="bahcelia-logo"]{object-fit:contain}

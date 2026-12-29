@@ -3,6 +3,7 @@ from pathlib import Path
 from functools import wraps
 from urllib.parse import urlparse
 import os
+import re
 
 from flask import Flask, jsonify, request
 from flask_cors import CORS
@@ -390,6 +391,63 @@ def admin_inventory():
             "success": False,
             "message": "Could not load inventory history."
         }), 500
+
+
+# Prices are decided here, never taken from the browser.
+CATALOG = {'Monstera Deliciosa': 3500, 'Indoor Green Collection': 2800, 'Botanical Display': 4200, 'Snake Plant': 1800, 'Money Plant': 950, 'Ceramic Pot': 1200, 'Terracotta Pot': 650, 'Tomato Seeds': 150, 'Mint Seeds': 150, 'Name Pot': 2200, 'Message Pot': 2400, 'Grow Bag 12 inch': 250, 'Grow Bag 18 inch': 400, 'Potting Soil': 500, 'Watering Can': 900}
+SHIPPING_FEE = 250
+
+
+@app.route("/api/orders", methods=["POST"])
+def create_order():
+    if supabase is None:
+        return jsonify(success=False, message="Ordering is unavailable right now."), 503
+
+    token = request.headers.get("Authorization", "").removeprefix("Bearer ").strip()
+    try:
+        user = supabase.auth.get_user(token).user if token else None
+    except Exception:
+        user = None
+    if not user:
+        return jsonify(success=False, message="Please sign in to place your order."), 401
+
+    body = request.get_json(silent=True) or {}
+    name, phone, address = (str(body.get(k, "")).strip() for k in ("name", "phone", "address"))
+    if len(name) < 2 or not re.fullmatch(r"\+?\d{10,13}", phone) or not 10 <= len(address) <= 250:
+        return jsonify(success=False, message="Check your name, phone number and full address."), 400
+
+    lines = []
+    try:
+        for item in body["items"]:
+            product, quantity = item["name"], int(item["quantity"])
+            price = CATALOG[product]
+            if not 1 <= quantity <= 20:
+                raise ValueError
+            lines.append(dict(product_name=product, quantity=quantity,
+                              unit_price=price, line_total=price * quantity))
+    except (KeyError, TypeError, ValueError):
+        return jsonify(success=False, message="Your cart has an invalid item or quantity."), 400
+    if not lines:
+        return jsonify(success=False, message="Your cart is empty."), 400
+
+    subtotal = sum(line["line_total"] for line in lines)
+    order_id = None
+    try:
+        order = supabase.table("orders").insert(dict(
+            user_id=user.id, customer_name=name, email=user.email, phone=phone,
+            shipping_address=address, subtotal=subtotal, shipping_fee=SHIPPING_FEE,
+            total_amount=subtotal + SHIPPING_FEE,
+            payment_status="pending", order_status="pending")).execute()
+        order_id = order.data[0]["id"]
+        supabase.table("order_items").insert(
+            [dict(line, order_id=order_id) for line in lines]).execute()
+    except Exception:
+        app.logger.exception("Order creation failed.")
+        if order_id:
+            supabase.table("orders").delete().eq("id", order_id).execute()
+        return jsonify(success=False, message="Could not place your order. Please try again."), 500
+
+    return jsonify(success=True, order_id=order_id), 201
 
 
 # --------------------------------------------------

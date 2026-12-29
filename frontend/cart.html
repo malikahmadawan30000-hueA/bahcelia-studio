@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cart and checkout | Bahcelia Studio</title><link rel="stylesheet" href="css/account.css?v=3"><link rel="stylesheet" href="css/safe.css?v=3"></head><body>
+<header><div class="top"><a href="index.html"><img width="150" height="50" class="logo" src="assets/bahcelia-logo.png" alt="Bahcelia Studio"></a><a href="index.html">Continue shopping</a></div></header>
+<main class="cols"><section class="box"><h1>Your cart</h1><div id="lines"></div><div id="totals"></div></section>
+<section class="box" id="checkout"><h2>Checkout</h2><p id="login" hidden>Please <a href="login.html?next=cart">sign in</a> to place your order.</p>
+<form id="form"><label>Full name<input id="name" autocomplete="name" required minlength="2"></label><label>Phone<input id="phone" type="tel" autocomplete="tel" placeholder="03001234567" required></label><label>Delivery address<textarea id="address" rows="3" autocomplete="street-address" required minlength="10" maxlength="250"></textarea></label>
+<label class="pay"><input type="radio" checked> Cash on delivery</label><button class="btn" id="place">Place order</button></form><p id="msg" role="status"></p></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-client.js?v=3"></script><script src="js/auth.js?v=3"></script><script src="js/api.js?v=3"></script><script src="js/cart.js?v=3"></script>
+</body></html>
