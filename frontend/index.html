@@ -3,52 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bahcelia Studio | Buy plants and pots online in Pakistan</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/home.css?v=3">
-<link rel="stylesheet" href="css/safe.css?v=3">
+<meta name="theme-color" content="#12372a">
+<title>Plants and pots online in Pakistan | Bahcelia Studio</title>
+<meta name="description" content="Buy indoor plants, pots, seeds, grow bags and plant care supplies online in Pakistan. Cash on delivery from Bahcelia Studio.">
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="css/store.css?v=9">
+<script src="js/vendor/supabase.js" defer></script><script src="js/supabase-client.js?v=9" defer></script><script src="js/app.js?v=9" defer></script><script src="js/shop.js?v=9" defer></script>
+<link rel="stylesheet" href="css/loader.css?v=9">
+<script src="js/loader.js?v=9"></script>
 </head>
-<body id="home">
-<header>
- <div class="bar wrap">
-  <button class="icon" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
-  <a href="#home" class="logo"><img width="150" height="50" src="assets/bahcelia-logo.png" alt="Bahcelia Studio"></a>
-  <form id="search" role="search">
-   <select id="filter" aria-label="Category"><option value="">All</option><option value="plants">Plants</option><option value="pots">Pots</option><option value="seeds">Seeds</option><option value="custom">Custom pots</option><option value="bags">Grow bags</option><option value="care">Plant care</option></select>
-   <input id="q" type="search" placeholder="Search plants, pots, seeds" aria-label="Search">
-   <button>Search</button>
-  </form>
-  <div class="actions">
-   <a id="signInLink" href="login.html">Sign in</a>
-   <a id="registerLink" href="register.html">Register</a>
-   <a id="accountLink" href="account.html" hidden>My profile</a>
-   <button id="cartBtn">🛒 <span id="cartCount">0</span></button>
-  </div>
- </div>
- <nav class="wrap"><a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#care">Plant care</a><a href="#about">About</a></nav>
-</header>
-<div id="shade" hidden></div>
-<aside id="menu" class="panel" aria-label="Menu"><button class="icon close" aria-label="Close">×</button><img width="150" height="50" class="mlogo" src="assets/bahcelia-logo.png" alt="Bahcelia Studio"><a href="#home">Home</a><details><summary>Categories</summary><a href="#c-plants">Plants</a><a href="#c-pots">Pots</a><a href="#c-seeds">Seeds</a><a href="#c-custom">Custom pots</a><a href="#c-bags">Grow bags</a><a href="#c-care">Plant care</a></details><a href="#shop">All products</a><a href="#services">Services</a><a href="#care">Plant care</a><a href="#about">About</a><hr><a href="account.html">My account and orders</a><a href="login.html">Sign in</a></aside>
-<aside id="cart" class="panel right" aria-label="Cart"><button class="icon close" aria-label="Close">×</button><h2>Your cart</h2><div id="items"></div><a class="btn" href="cart.html">View cart and checkout</a></aside>
+<body data-page="home">
+<div id="loader" role="status" aria-label="Loading"><div class="ring"><img src="assets/logo.webp" alt="" width="100" height="32"></div></div>
+<div id="header" style="display:contents"></div>
 <main class="wrap">
- <section class="slider"><div id="track"><div class="slide" style="background-image:url('assets/hero-plants.webp')"><div><h2>Plants for every room</h2><p>Greenery picked for Pakistani homes.</p><a class="btn" href="#shop">Shop plants</a></div></div><div class="slide" style="background-image:url('assets/Sunlit Modern Indoor Garden.webp')"><div><h2>Pots made personal</h2><p>Add a name or a message to a pot.</p><a class="btn" href="#categories">See collections</a></div></div><div class="slide" style="background-image:url('assets/plant-care.webp')"><div><h2>Keep them thriving</h2><p>Simple care tips for happy plants.</p><a class="btn" href="#care">Read care tips</a></div></div></div><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></section>
- <section class="tiles"><a href="#c-custom" style="background-image:url('assets/Luxury Botanical Greenhouse.webp')"><span>Custom pots</span></a><a href="#c-seeds" style="background-image:url('assets/gardening.webp')"><span>Start from seed</span></a><a href="#c-care" style="background-image:url('assets/plant-care.webp')"><span>Care essentials</span></a></section>
- <section id="categories"><h2>Shop by category</h2><div class="cats"><button class="cat" data-cat="plants"><img src="assets/indoor-plants.webp" alt="" loading="lazy"><span>Plants</span></button><button class="cat" data-cat="pots"><img src="assets/Sunlit Indoor Botanical Display.webp" alt="" loading="lazy"><span>Pots</span></button><button class="cat" data-cat="seeds"><img src="assets/gardening.webp" alt="" loading="lazy"><span>Seeds</span></button><button class="cat" data-cat="custom"><img src="assets/Sunlit Modern Indoor Garden.webp" alt="" loading="lazy"><span>Custom pots</span></button><button class="cat" data-cat="bags"><img src="assets/open-garden.webp" alt="" loading="lazy"><span>Grow bags</span></button><button class="cat" data-cat="care"><img src="assets/plant-care.webp" alt="" loading="lazy"><span>Plant care</span></button></div></section>
- <section id="shop"><h2 id="shopTitle">All products</h2><div class="grid"><article class="card" data-cat="plants"><a href="product.html?product=monstera-deliciosa"><img src="assets/indoor-plants.webp" alt="Monstera Deliciosa" loading="lazy"></a><h3>Monstera Deliciosa</h3><strong>Rs. 3,500</strong><button class="add" data-name="Monstera Deliciosa" data-price="3500">Add to cart</button></article><article class="card" data-cat="plants"><a href="product.html?product=indoor-green-collection"><img src="assets/Sunlit Indoor Botanical Display.webp" alt="Indoor Green Collection" loading="lazy"></a><h3>Indoor Green Collection</h3><strong>Rs. 2,800</strong><button class="add" data-name="Indoor Green Collection" data-price="2800">Add to cart</button></article><article class="card" data-cat="decor"><a href="product.html?product=botanical-display"><img src="assets/Sunlit Modern Indoor Garden.webp" alt="Botanical Display" loading="lazy"></a><h3>Botanical Display</h3><strong>Rs. 4,200</strong><button class="add" data-name="Botanical Display" data-price="4200">Add to cart</button></article><article class="card" data-cat="plants"><img src="assets/indoor-plants.webp" alt="Snake Plant" loading="lazy"><h3>Snake Plant</h3><strong>Rs. 1,800</strong><button class="add" data-name="Snake Plant" data-price="1800">Add to cart</button></article><article class="card" data-cat="plants"><img src="assets/plant-care.webp" alt="Money Plant" loading="lazy"><h3>Money Plant</h3><strong>Rs. 950</strong><button class="add" data-name="Money Plant" data-price="950">Add to cart</button></article><article class="card" data-cat="pots"><img src="assets/Sunlit Indoor Botanical Display.webp" alt="Ceramic Pot" loading="lazy"><h3>Ceramic Pot</h3><strong>Rs. 1,200</strong><button class="add" data-name="Ceramic Pot" data-price="1200">Add to cart</button></article><article class="card" data-cat="pots"><img src="assets/gardening.webp" alt="Terracotta Pot" loading="lazy"><h3>Terracotta Pot</h3><strong>Rs. 650</strong><button class="add" data-name="Terracotta Pot" data-price="650">Add to cart</button></article><article class="card" data-cat="seeds"><img src="assets/gardening.webp" alt="Tomato Seeds" loading="lazy"><h3>Tomato Seeds</h3><strong>Rs. 150</strong><button class="add" data-name="Tomato Seeds" data-price="150">Add to cart</button></article><article class="card" data-cat="seeds"><img src="assets/open-garden.webp" alt="Mint Seeds" loading="lazy"><h3>Mint Seeds</h3><strong>Rs. 150</strong><button class="add" data-name="Mint Seeds" data-price="150">Add to cart</button></article><article class="card" data-cat="custom"><img src="assets/Sunlit Modern Indoor Garden.webp" alt="Name Pot" loading="lazy"><h3>Name Pot</h3><strong>Rs. 2,200</strong><button class="add" data-name="Name Pot" data-price="2200">Add to cart</button></article><article class="card" data-cat="custom"><img src="assets/Sunlit Indoor Botanical Display.webp" alt="Message Pot" loading="lazy"><h3>Message Pot</h3><strong>Rs. 2,400</strong><button class="add" data-name="Message Pot" data-price="2400">Add to cart</button></article><article class="card" data-cat="bags"><img src="assets/open-garden.webp" alt="Grow Bag 12 inch" loading="lazy"><h3>Grow Bag 12 inch</h3><strong>Rs. 250</strong><button class="add" data-name="Grow Bag 12 inch" data-price="250">Add to cart</button></article><article class="card" data-cat="bags"><img src="assets/garden-entrance.webp" alt="Grow Bag 18 inch" loading="lazy"><h3>Grow Bag 18 inch</h3><strong>Rs. 400</strong><button class="add" data-name="Grow Bag 18 inch" data-price="400">Add to cart</button></article><article class="card" data-cat="care"><img src="assets/plant-care.webp" alt="Potting Soil" loading="lazy"><h3>Potting Soil</h3><strong>Rs. 500</strong><button class="add" data-name="Potting Soil" data-price="500">Add to cart</button></article><article class="card" data-cat="care"><img src="assets/plant-care.webp" alt="Watering Can" loading="lazy"><h3>Watering Can</h3><strong>Rs. 900</strong><button class="add" data-name="Watering Can" data-price="900">Add to cart</button></article></div><p class="note">Sample products and prices for preview.</p><p id="none" hidden>Nothing here yet. <button id="reset">Show all products</button></p></section>
- <section class="wide" style="background-image:url('assets/open-garden.webp')"><div><h2>Make a pot your own</h2><p>Add a name or a little message.</p><a class="btn" href="#c-custom">See custom pots</a></div></section>
- <section id="services"><h2>Our services</h2><div class="tips"><div><img src="assets/garden-entrance.webp" alt="" loading="lazy"><h3>Landscaping</h3><p>Garden design for your home.</p><small>Coming soon</small></div><div><img src="assets/Luxury Botanical Greenhouse.webp" alt="" loading="lazy"><h3>Office plantation</h3><p>Greenery for workspaces.</p><small>Coming soon</small></div></div></section>
- <section id="care"><h2>Plant care basics</h2><div class="tips">
-  <div><h3>Light</h3><p>Most indoor plants like bright, indirect light.</p></div>
-  <div><h3>Water</h3><p>Water when the top layer of soil feels dry.</p></div>
-  <div><h3>Drainage</h3><p>Use pots with holes so roots don’t sit in water.</p></div></div></section>
- <section id="about"><h2>Buy plants online in Pakistan</h2><p>Bahcelia Studio brings together plants, pots and growing essentials for homes and workspaces. Where nature meets design.</p></section>
-</main>
-<footer><div class="wrap"><div><img width="150" height="50" class="flogo" src="assets/bahcelia-logo.png" alt="Bahcelia Studio"><p>Where nature meets design.</p></div><div><h3>Categories</h3><a href="#c-plants">Plants</a><a href="#c-pots">Pots</a><a href="#c-seeds">Seeds</a><a href="#c-custom">Custom pots</a><a href="#c-bags">Grow bags</a><a href="#c-care">Plant care</a></div><div><h3>Your account</h3><a id="footerSignInLink" href="login.html">Sign in</a><a id="footerRegisterLink" href="register.html">Create account</a><a id="footerAccountLink" href="account.html" hidden>My profile</a></div><p>© <span id="currentYear"></span> Bahcelia Studio</p></div></footer>
-<div class="bottom"><a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="account.html">Account</a></div>
-<script src="js/home.js?v=3"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-client.js?v=3"></script>
-<script src="js/auth.js?v=3"></script>
-<script src="js/index-auth.js?v=3"></script>
+<section class="hero"><nav class="side" id="side" aria-label="Categories"></nav><div class="slides" id="slides"></div></section>
+<section class="perks"><div class="box">💵 <b>Cash on delivery</b><br><span class="muted">Pay when it arrives</span></div><div class="box">📦 <b>Order tracking</b><br><span class="muted">From your account</span></div><div class="box">🪴 <b>Care guidance</b><br><span class="muted">Simple plant tips</span></div><div class="box">✉ <b>Email support</b><br><span class="muted"><a href="contact.html">Contact us</a></span></div></section>
+<section><div class="head"><h2>Shop by category</h2><a href="shop.html">See all →</a></div><div class="cats" id="cats"></div></section>
+<section id="sale" hidden><div class="head"><h2>Sale</h2><a href="offers.html">See all →</a></div><div class="grid" id="deals"></div></section>
+<section><div class="head"><h2>Featured products</h2><a href="shop.html">See all →</a></div><div class="grid" id="featured"></div></section>
+<section><div class="head"><h2>New arrivals</h2><a href="shop.html">See all →</a></div><div class="grid" id="latest"></div></section>
+<div id="rows"></div></main>
+<div id="footer"></div>
+<noscript><p>Please turn on JavaScript to shop.</p></noscript>
 </body>
 </html>

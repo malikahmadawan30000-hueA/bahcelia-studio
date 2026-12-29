@@ -1,13 +1,23 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My account | Bahcelia Studio</title><link rel="stylesheet" href="css/account.css?v=3"><link rel="stylesheet" href="css/safe.css?v=3"></head><body>
-<header><div class="top"><a href="index.html"><img width="150" height="50" class="logo" src="assets/bahcelia-logo.png" alt="Bahcelia Studio"></a><a href="index.html">Continue shopping</a></div></header>
-<main><div class="box who"><span class="avatar"><img id="avatarImage" alt="" hidden><b id="avatarInitial">B</b></span><div><h1 id="profileName">Loading…</h1><p id="profileEmail"></p></div><button id="logoutButton" class="button-secondary">Logout</button></div>
-<div class="tabs" role="tablist"><button data-tab="overview" role="tab" aria-selected="true">Overview</button><button data-tab="orders" role="tab" aria-selected="false">Orders</button><button data-tab="track" role="tab" aria-selected="false">Track order</button><button data-tab="profile" role="tab" aria-selected="false">Profile</button></div><p id="accountStatus" role="status"></p>
-<section class="tab-panel" id="panel-overview"><div class="stats"><div class="box"><b id="totalOrders">0</b>Total orders</div><div class="box"><b id="activeOrders">0</b>Active</div><div class="box"><b id="deliveredOrders">0</b>Delivered</div></div><h2>Recent orders</h2><div id="recentOrders"></div></section>
-<section class="tab-panel" id="panel-orders" hidden><div class="filters"><input id="orderSearch" type="search" placeholder="Search orders"><select id="orderStatusFilter"><option value="all">All</option><option value="active">Active</option><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="processing">Processing</option><option value="shipped">Shipped</option><option value="out_for_delivery">Out For Delivery</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div><div id="ordersContainer"></div></section>
-<section class="tab-panel" id="panel-track" hidden><form id="trackOrderForm" class="filters"><input id="trackOrderId" placeholder="Order ID"><button class="btn">Track</button></form><div id="trackingResult"></div></section>
-<section class="tab-panel box" id="panel-profile" hidden><div class="who"><span class="avatar"><img id="profileAvatarImage" alt="" hidden><b id="profileAvatarInitial">B</b></span><label>Change photo<input type="file" id="avatarInput" accept="image/jpeg,image/png,image/webp"></label></div>
-<form id="accountForm"><label>Full name<input id="accountFullName"></label><label>Email<input id="accountEmail" readonly></label><label>Phone<input id="accountPhone" type="tel"></label><label>Address<textarea id="accountAddress" rows="3"></textarea></label><button class="btn" id="accountSaveButton">Save Changes</button></form></section></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-client.js?v=3"></script><script src="js/auth.js?v=3"></script><script src="js/account.js?v=3"></script>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12372a">
+<title>My account | Bahcelia Studio</title>
+<meta name="description" content="Buy plants, pots, seeds and gardening supplies online from Bahcelia Studio. Cash on delivery.">
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="css/store.css?v=9">
+<script src="js/vendor/supabase.js" defer></script><script src="js/supabase-client.js?v=9" defer></script><script src="js/app.js?v=9" defer></script><script src="js/account.js?v=9" defer></script>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/loader.css?v=9">
+<script src="js/loader.js?v=9"></script>
+</head>
+<body data-page="account">
+<div id="loader" role="status" aria-label="Loading"><div class="ring"><img src="assets/logo.webp" alt="" width="100" height="32"></div></div>
+<div id="header" style="display:contents"></div>
+<main class="wrap"><div id="account">Loading…</div></main>
+<div id="footer"></div>
+<noscript><p>Please turn on JavaScript to shop.</p></noscript>
+</body>
+</html>

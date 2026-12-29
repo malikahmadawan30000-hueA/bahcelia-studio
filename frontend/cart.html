@@ -1,10 +1,28 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cart and checkout | Bahcelia Studio</title><link rel="stylesheet" href="css/account.css?v=3"><link rel="stylesheet" href="css/safe.css?v=3"></head><body>
-<header><div class="top"><a href="index.html"><img width="150" height="50" class="logo" src="assets/bahcelia-logo.png" alt="Bahcelia Studio"></a><a href="index.html">Continue shopping</a></div></header>
-<main class="cols"><section class="box"><h1>Your cart</h1><div id="lines"></div><div id="totals"></div></section>
-<section class="box" id="checkout"><h2>Checkout</h2><p id="login" hidden>Please <a href="login.html?next=cart">sign in</a> to place your order.</p>
-<form id="form"><label>Full name<input id="name" autocomplete="name" required minlength="2"></label><label>Phone<input id="phone" type="tel" autocomplete="tel" placeholder="03001234567" required></label><label>Delivery address<textarea id="address" rows="3" autocomplete="street-address" required minlength="10" maxlength="250"></textarea></label>
-<label class="pay"><input type="radio" checked> Cash on delivery</label><button class="btn" id="place">Place order</button></form><p id="msg" role="status"></p></section></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase-client.js?v=3"></script><script src="js/auth.js?v=3"></script><script src="js/api.js?v=3"></script><script src="js/cart.js?v=3"></script>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12372a">
+<title>Cart and checkout | Bahcelia Studio</title>
+<meta name="description" content="Buy plants, pots, seeds and gardening supplies online from Bahcelia Studio. Cash on delivery.">
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="css/store.css?v=9">
+<script src="js/vendor/supabase.js" defer></script><script src="js/supabase-client.js?v=9" defer></script><script src="js/app.js?v=9" defer></script><script src="js/shop.js?v=9" defer></script>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/loader.css?v=9">
+<script src="js/loader.js?v=9"></script>
+</head>
+<body data-page="cart">
+<div id="loader" role="status" aria-label="Loading"><div class="ring"><img src="assets/logo.webp" alt="" width="100" height="32"></div></div>
+<div id="header" style="display:contents"></div>
+<main class="wrap"><div class="cols"><section class="box"><h1>Your cart</h1><div id="lines">Loading…</div><div id="totals"></div></section>
+<section class="box"><div id="checkout" hidden><h2>Checkout</h2><p id="signin" hidden>Please <a class="link" href="login.html?next=cart">sign in</a> or <a class="link" href="register.html">create an account</a> to place your order.</p>
+<form class="form" id="form" hidden><label>Full name<input id="name" data-fullname autocomplete="name" required minlength="2" maxlength="25"></label><label>Mobile number<input id="phone" type="tel" autocomplete="tel" placeholder="03001234567" required></label>
+<label>City<input id="city" list="cities" autocomplete="address-level2" required minlength="2" maxlength="40" placeholder="e.g. Lahore"><datalist id="cities"></datalist></label>
+<label>Delivery address (house, street, area)<textarea id="address" rows="3" autocomplete="street-address" required minlength="10" maxlength="250"></textarea></label>
+<div class="box"><label><input type="radio" checked> Cash on delivery</label><span class="muted">Online payment is not available yet.</span></div><button class="btn hot" id="place">Place order</button></form></div><div id="msg" role="status"></div></section></div></main>
+<div id="footer"></div>
+<noscript><p>Please turn on JavaScript to shop.</p></noscript>
+</body>
+</html>

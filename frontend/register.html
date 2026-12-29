@@ -7,23 +7,24 @@
 
     <title>BAHCELIA STUDIO | Create Account</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/register.css?v=3">
+    <link rel="stylesheet" href="css/register.css?v=9">
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/supabase-client.js?v=3" defer></script>
-    <script src="js/register.js?v=3" defer></script>
-<link rel="stylesheet" href="css/safe.css?v=3">
+    <script src="js/vendor/supabase.js" defer></script>
+    <script src="js/supabase-client.js?v=9" defer></script>
+    <script src="js/register.js?v=9" defer></script>
+<link rel="stylesheet" href="css/safe.css?v=9">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/loader.css?v=9">
+<script src="js/loader.js?v=9"></script>
 </head>
 
 <body>
+<div id="loader" role="status" aria-label="Loading"><div class="ring"><img src="assets/logo.webp" alt="" width="100" height="32"></div></div>
 
     <header class="top-header">
-        <a href="index.html" class="brand-logo"><img width="150" height="50" src="assets/bahcelia-logo.png" alt="Bahcelia Studio" style="height:56px;background:#fff;border-radius:8px;padding:6px"></a>
+        <a href="index.html" class="brand-logo"><img width="150" height="50" src="assets/logo.webp" alt="Bahcelia Studio" style="height:56px;background:#fff;border-radius:8px;padding:6px"></a>
 
         <a href="index.html" class="back-link">
             <span>←</span> Back to Home
@@ -69,11 +70,9 @@
                     <div class="form-group">
                         <label for="fullName">Full Name</label>
 
-                        <input
+                        <input placeholder="Enter your name" data-fullname maxlength="25"
                             type="text"
                             id="fullName"
-                            placeholder="Enter your full name"
-                            maxlength="50"
                             autocomplete="name"
                             required
                         >
@@ -84,10 +83,9 @@
                     <div class="form-group">
                         <label for="email">Email Address</label>
 
-                        <input
+                        <input placeholder="Enter your email"
                             type="email"
                             id="email"
-                            placeholder="example@gmail.com"
                             maxlength="45"
                             autocomplete="email"
                             required
@@ -108,10 +106,9 @@
                                 <option value="+91">+91 (IN)</option>
                             </select>
 
-                            <input
+                            <input placeholder="Enter mobile number"
                                 type="tel"
                                 id="phone"
-                                placeholder="3001234567"
                                 maxlength="10"
                                 inputmode="numeric"
                                 autocomplete="tel-national"
@@ -129,19 +126,18 @@
                     <div class="form-group">
                         <label for="address">Address</label>
 
-                        <textarea
+                        <textarea placeholder="Enter your house, street and city"
                             id="address"
-                            placeholder="Enter your address"
                             minlength="5"
-                            maxlength="55"
+                            maxlength="250"
                             rows="3"
                             autocomplete="street-address"
                             required
                         ></textarea>
 
                         <div class="address-info">
-                            <small>Minimum 5, maximum 55 characters</small>
-                            <small id="addressCounter">0/55</small>
+                            <small>Minimum 5, maximum 250 characters</small>
+                            <small id="addressCounter">0/250</small>
                         </div>
 
                         <small class="error-message" id="addressError"></small>
@@ -150,10 +146,9 @@
                     <div class="form-group">
                         <label for="password">Create Password</label>
 
-                        <input
+                        <input placeholder="Create a password (8+ characters)"
                             type="password"
                             id="password"
-                            placeholder="Create a password"
                             minlength="8"
                             autocomplete="new-password"
                             required
@@ -169,10 +164,9 @@
                     <div class="form-group">
                         <label for="confirmPassword">Confirm Password</label>
 
-                        <input
+                        <input placeholder="Enter the password again"
                             type="password"
                             id="confirmPassword"
-                            placeholder="Enter password again"
                             minlength="8"
                             autocomplete="new-password"
                             required
@@ -190,10 +184,9 @@
                         <div class="form-group">
                             <label for="otpCode">Email Verification Code</label>
 
-                            <input
+                            <input placeholder="Enter the code from your email"
                                 type="text"
                                 id="otpCode"
-                                placeholder="Enter 6-digit OTP"
                                 maxlength="6"
                                 inputmode="numeric"
                                 autocomplete="one-time-code"
@@ -239,5 +232,6 @@
 
     </main>
 
+<script>addEventListener("DOMContentLoaded", () => loader(false));</script>
 </body>
 </html>

@@ -150,6 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const enteredPassword = password.value;
 
         setLoading(true);
+        loader(true);
 
         try {
 
@@ -183,7 +184,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "success"
             );
 
-            window.location.replace(new URLSearchParams(location.search).get("next") === "cart" ? "cart.html" : "index.html");
+            const { data: profile } = await sb.from("profiles").select("role").eq("id", data.user.id).maybeSingle();
+            const next = new URLSearchParams(location.search).get("next");
+            window.location.replace(next === "cart" ? "cart.html" : profile?.role === "admin" ? "admin.html" : next === "account" ? "account.html" : "index.html");
 
         } catch (error) {
 
@@ -194,6 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             setLoading(false);
+            loader(false);
         }
     }
 

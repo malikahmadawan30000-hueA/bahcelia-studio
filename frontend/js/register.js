@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     overlay.id = "registrationLoadingOverlay";
     overlay.innerHTML = `
         <div class="registration-loader-box">
-            <div class="registration-spinner"></div>
+            <img src="assets/logo.webp" alt="" width="180" height="58" style="animation:breathe 1.3s ease-in-out infinite;margin:0 auto 12px;display:block">
             <p id="registrationLoadingText">Please wait...</p>
         </div>
     `;
@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function setBusy(value, message = "Please wait...") {
         busy = value;
 
-        overlay.classList.toggle("active", value);
+        loader(value);
         document.body.classList.toggle("registration-busy", value);
         loadingText.textContent = message;
 
@@ -153,8 +153,8 @@ document.addEventListener("DOMContentLoaded", () => {
     function validateRegistration(data) {
         let valid = true;
 
-        if (data.fullName.length < 2) {
-            showError("nameError", "Please enter your full name.");
+        if (!validName(data.fullName)) {
+            showError("nameError", "Use letters and spaces only, 2 to 25 characters.");
             valid = false;
         }
 
@@ -168,8 +168,8 @@ document.addEventListener("DOMContentLoaded", () => {
             valid = false;
         }
 
-        if (data.address.length < 5 || data.address.length > 55) {
-            showError("addressError", "Address must be 5 to 55 characters.");
+        if (data.address.length < 5 || data.address.length > 250) {
+            showError("addressError", "Address must be 5 to 250 characters.");
             valid = false;
         }
 
@@ -211,7 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Address character counter
     fields.address.addEventListener("input", () => {
         fields.addressCounter.textContent =
-            `${fields.address.value.length}/55`;
+            `${fields.address.value.length}/250`;
     });
 
     // Allow digits only in phone and OTP fields
