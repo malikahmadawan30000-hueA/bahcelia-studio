@@ -4,6 +4,8 @@ from functools import wraps
 from urllib.parse import urlparse
 import os
 from urllib.parse import quote
+from urllib.request import Request, urlopen
+import json
 from xml.sax.saxutils import escape
 
 from flask import Flask, jsonify, request
@@ -398,11 +400,15 @@ def admin_inventory():
 def sitemap():
     host = request.headers.get("X-Forwarded-Host", request.host).split(",")[0].strip()
     base = f"https://{host}/"
-    paths = ["", "shop.html", "offers.html", "about.html", "contact.html", "care.html", "faq.html"]
+    paths = ["", "shop.html", "offers.html", "gifts.html", "about.html", "contact.html", "care.html", "faq.html"]
+    # Public (publishable) key: reads only what any visitor can see.
+    project = "https://lkqxltsizpjqftoujuqo.supabase.co/rest/v1/"
+    public_key = "sb_publishable_Up6MLWmtDNctgOkvqp9s2A_E619TSRc"
     try:
         for table, page, key in (("categories", "category.html", "c"), ("products", "product.html", "p")):
-            rows = supabase.table(table).select("slug").eq("is_active", True).execute().data
-            paths += [f"{page}?{key}={quote(row['slug'])}" for row in rows]
+            query = Request(f"{project}{table}?select=slug&is_active=eq.true", headers={"apikey": public_key})
+            with urlopen(query, timeout=8) as response:
+                paths += [f"{page}?{key}={quote(row['slug'])}" for row in json.load(response)]
     except Exception:
         app.logger.exception("Sitemap: could not read the catalogue.")
     urls = "".join(f"<url><loc>{escape(base + path)}</loc></url>" for path in paths)
