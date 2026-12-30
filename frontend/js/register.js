@@ -240,6 +240,13 @@ document.addEventListener("DOMContentLoaded", () => {
         setBusy(true, "Creating your account and sending verification code...");
 
         try {
+            const { data: taken, error: checkError } = await sb.rpc("account_exists", { p_email: data.email, p_phone: data.phone });
+            if (!checkError && (taken.email || taken.phone)) {
+                if (taken.email) showError("emailError", "This email is already registered. Please sign in.");
+                if (taken.phone) showError("phoneError", "This mobile number is already registered.");
+                showStatus(taken.email && taken.phone ? "This email and mobile number are already registered." : `This ${taken.email ? "email" : "mobile number"} is already registered.`, "error");
+                return;
+            }
             const { data: signupData, error } = await sb.auth.signUp({
                 email: data.email,
                 password: data.password,

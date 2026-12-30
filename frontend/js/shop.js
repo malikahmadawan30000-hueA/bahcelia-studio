@@ -15,15 +15,19 @@
     const banners = d.settings.banners?.length ? d.settings.banners : fallback;
     slide = 0; clearInterval(timer);
     $("#side").innerHTML = d.categories.map(c => `<a href="category.html?c=${encodeURIComponent(c.slug)}">${esc(c.name)}</a>`).join("") + '<a href="shop.html">View all products →</a>';
-    $("#slides").innerHTML = banners.map((b, i) => `<div class="slide ${i ? "" : "on"}"><picture>${b.small ? `<source media="(max-width:760px)" srcset="${esc(b.small)}">` : ""}<img src="${esc(b.image)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></picture><div><h2>${esc(b.title)}</h2><p>${esc(b.text)}</p><a class="btn hot" href="${esc(/^[a-z-]+\.html/.test(b.link) ? b.link : "shop.html")}">${esc(b.button || "Shop now")}</a></div></div>`).join("")
+    $("#slides").innerHTML = banners.map((b, i) => `<div class="slide ${i ? "" : "on"}"><picture>${b.small ? `<source media="(max-width:760px)" ${i ? "data-srcset" : "srcset"}="${esc(b.small)}">` : ""}<img ${i ? "data-src" : 'fetchpriority="high" src'}="${esc(b.image)}" alt="" width="1200" height="800"></picture><div><h2>${esc(b.title)}</h2><p>${esc(b.text)}</p><a class="btn hot" href="${esc(/^[a-z-]+\.html/.test(b.link) ? b.link : "shop.html")}">${esc(b.button || "Shop now")}</a></div></div>`).join("")
       + `<div class="dots">${banners.map((_, i) => `<button class="${i ? "" : "on"}" aria-label="Banner ${i + 1}"></button>`).join("")}</div>`;
-    const show = n => { slide = n % banners.length; $$(".slide").forEach((s, i) => s.classList.toggle("on", i === slide)); $$(".dots button").forEach((s, i) => s.classList.toggle("on", i === slide)); };
+    const wake = i => $$(".slide")[i].querySelectorAll("[data-src],[data-srcset]").forEach(el => {
+      if (el.dataset.srcset) { el.srcset = el.dataset.srcset; delete el.dataset.srcset; }
+      if (el.dataset.src) { el.src = el.dataset.src; delete el.dataset.src; }
+    });
+    const show = n => { slide = n % banners.length; wake(slide); $$(".slide").forEach((s, i) => s.classList.toggle("on", i === slide)); $$(".dots button").forEach((s, i) => s.classList.toggle("on", i === slide)); };
     $$(".dots button").forEach((b, i) => b.onclick = () => show(i));
     if (banners.length > 1) timer = setInterval(() => show(slide + 1), 6000);
     const deals = d.products.filter(off).sort((a, b) => off(b) - off(a));
     $("#sale").hidden = !deals.length;
     $("#deals").innerHTML = grid(deals.slice(0, 5));
-    seo({ path: "/", data: { "@context": "https://schema.org", "@type": "Store", name: "Bahcelia Studio", url: location.origin, logo: new URL("assets/logo.webp", location.origin).href, email: d.settings.support_email, currenciesAccepted: "PKR", paymentAccepted: "Cash on delivery" } });
+    seo({ path: "/", data: { "@context": "https://schema.org", "@type": "Store", name: "Bahcelia Studio", url: location.origin, logo: new URL("favicon-512.png", location.origin).href, image: new URL("assets/hero1.webp", location.origin).href, telephone: d.settings.phone, sameAs: [d.settings.instagram, d.settings.facebook, d.settings.tiktok].filter(Boolean), email: d.settings.support_email, currenciesAccepted: "PKR", paymentAccepted: "Cash on delivery" } });
     const hide = d.settings.hide || [];
     $$(".perks b").forEach((b, i) => { const [title, note] = B.text(d.settings, "perk" + (i + 1)).split("|"); b.textContent = title.trim(); b.parentElement.querySelector(".muted").textContent = (note || "").trim(); });
     $(".perks").hidden = hide.includes("perks");
@@ -35,7 +39,7 @@
     $("#latest").innerHTML = grid([...d.products].sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id).slice(0, 10));
     $("#rows").innerHTML = d.categories.map(c => {
       const list = d.products.filter(p => p.category_id === c.id).slice(0, 5);
-      return list.length ? `<section><div class="head"><h2>${esc(c.name)}</h2><a href="category.html?c=${encodeURIComponent(c.slug)}">See all →</a></div><div class="grid">${grid(list)}</div></section>` : "";
+      return list.length ? `<section><div class="head"><h2>${esc(c.name)}</h2><a href="category.html?c=${encodeURIComponent(c.slug)}" aria-label="See all ${esc(c.name)}">See all →</a></div><div class="grid">${grid(list)}</div></section>` : "";
     }).join("");
   }
 
@@ -124,7 +128,7 @@
     const sub = items.reduce((t, i) => t + i.p.price * i.quantity, 0), extra = items.reduce((t, i) => t + (i.p.delivery_fee || 0) * i.quantity, 0), fee = cityFee(d) + extra;
     $("#cities").innerHTML = (d.settings.zones || []).map(z => `<option value="${esc(z.city)}"></option>`).join("");
     $("#city").oninput = () => cart(d);
-    $("#lines").innerHTML = items.length ? items.map(i => `<div class="line"><img src="${esc(i.p.image_url)}" alt=""><div><a href="product.html?p=${encodeURIComponent(i.p.slug)}"><b>${esc(i.p.name)}</b></a><div class="muted">${money(i.p.price)}</div>
+    $("#lines").innerHTML = items.length ? items.map(i => `<div class="line"><img src="${esc(i.p.image_url)}" alt="" width="64" height="64"><div><a href="product.html?p=${encodeURIComponent(i.p.slug)}"><b>${esc(i.p.name)}</b></a><div class="muted">${money(i.p.price)}</div>
       <span class="qty"><button data-step="-1" data-id="${i.id}" aria-label="Less">−</button>${i.quantity}<button data-step="1" data-id="${i.id}" aria-label="More">+</button></span> <button class="link" data-step="0" data-id="${i.id}">Remove</button></div><b>${money(i.p.price * i.quantity)}</b></div>`).join("")
       : '<p>Your cart is empty. <a class="link" href="shop.html">Start shopping</a></p>';
     $("#totals").innerHTML = items.length ? `<div class="sum"><span>Subtotal</span><span>${money(sub)}</span></div><div class="sum"><span>Delivery${$("#city").value.trim() ? " to " + esc($("#city").value.trim()) : " (enter city)"}</span><span>${money(fee)}</span></div><div class="sum total"><span>Total</span><span>${money(sub + fee)}</span></div>` : "";
