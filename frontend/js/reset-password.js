@@ -1,121 +1,46 @@
-
+// Step 1: send a code to a registered email. Step 2 (after the code): set the new password.
+const recoveryLink = location.hash.includes("type=recovery");
 document.addEventListener("DOMContentLoaded", async () => {
-    const sb = window.bahceliaSupabase;
-    const form = document.getElementById("resetForm");
+  const sb = window.bahceliaSupabase, $ = id => document.getElementById(id);
+  if (!sb) return;
+  const say = (id, text, ok) => { $(id).textContent = text; $(id).className = ok ? "msg ok" : "msg"; };
+  const showChange = () => { $("ask").hidden = true; $("change").hidden = false; };
 
-    if (!sb || !form) return;
+  sb.auth.onAuthStateChange(event => { if (event === "PASSWORD_RECOVERY") showChange(); });
+  const { data } = await sb.auth.getSession();
+  if (data.session && (recoveryLink || sessionStorage.getItem("bahceliaRecovery"))) showChange();
+  $("email").value = new URLSearchParams(location.search).get("email") || "";
 
-    const newPassword = document.getElementById("newPassword");
-    const confirmPassword = document.getElementById("confirmNewPassword");
-    const newError = document.getElementById("newPasswordError");
-    const confirmError = document.getElementById("confirmPasswordError");
-    const status = document.getElementById("resetStatus");
-    const button = document.getElementById("resetButton");
-    const buttonText = document.getElementById("resetButtonText");
-
-    function showStatus(message, type = "error") {
-        status.textContent = message;
-        status.className = `form-status ${type}`;
-        status.hidden = false;
-    }
-
-    function toggle(input, buttonElement) {
-        const show = input.type === "password";
-        input.type = show ? "text" : "password";
-        buttonElement.textContent = show ? "Hide" : "Show";
-    }
-
-    document.getElementById("toggleNew").addEventListener("click", event => {
-        toggle(newPassword, event.currentTarget);
-    });
-
-    document.getElementById("toggleConfirm").addEventListener("click", event => {
-        toggle(confirmPassword, event.currentTarget);
-    });
-
-    let recoverySessionAvailable = false;
-
+  $("ask").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = $("email").value.trim().toLowerCase(), button = e.target.querySelector("button");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say("askMsg", "Please enter a valid email address.");
+    button.disabled = true; loader(true); say("askMsg", "");
     try {
-        const { data, error } = await sb.auth.getSession();
+      const check = await sb.rpc("account_exists", { p_email: email, p_phone: "" });
+      if (!check.error && !check.data.email) return say("askMsg", "This email is not registered.");
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: new URL("reset-password.html", location.href).href });
+      if (error) return say("askMsg", error.message);
+      sessionStorage.setItem("bahceliaOtp", JSON.stringify({ email, type: "recovery", sent: Date.now() }));
+      location.href = "verify.html";
+    } finally { button.disabled = false; loader(false); }
+  });
 
-        if (error) throw error;
+  $("showPass").addEventListener("change", e => ["newPassword", "confirm"].forEach(id => $(id).type = e.target.checked ? "text" : "password"));
 
-        recoverySessionAvailable = Boolean(data.session);
-
-        if (!recoverySessionAvailable) {
-            showStatus(
-                "This password reset link is invalid or expired. Please request a new reset email."
-            );
-            button.disabled = true;
-        }
-    } catch (error) {
-        console.error("Reset session error:", error);
-        showStatus("Unable to verify your reset link. Please request a new one.");
-        button.disabled = true;
-    }
-
-    form.addEventListener("submit", async event => {
-        event.preventDefault();
-
-        newError.textContent = "";
-        confirmError.textContent = "";
-
-        const password = newPassword.value;
-        const confirmation = confirmPassword.value;
-
-        const strongPassword =
-            password.length >= 8 &&
-            password.length <= 72 &&
-            /[a-z]/.test(password) &&
-            /[A-Z]/.test(password) &&
-            /[0-9]/.test(password) &&
-            /[^A-Za-z0-9]/.test(password);
-
-        if (!strongPassword) {
-            newError.textContent =
-                "Use at least 8 characters with lowercase, uppercase, number and special character.";
-            return;
-        }
-
-        if (password !== confirmation) {
-            confirmError.textContent = "Passwords do not match.";
-            return;
-        }
-
-        if (!recoverySessionAvailable) {
-            showStatus("Your reset link is not valid. Request a new one.");
-            return;
-        }
-
-        button.disabled = true;
-        buttonText.textContent = "Updating...";
-
-        try {
-            const { error } = await sb.auth.updateUser({
-                password
-            });
-
-            if (error) throw error;
-
-            showStatus(
-                "Your password has been updated. You can now sign in with your new password.",
-                "success"
-            );
-
-            await sb.auth.signOut();
-
-            form.reset();
-
-            window.setTimeout(() => {
-                window.location.replace("login.html");
-            }, 1800);
-
-        } catch (error) {
-            console.error("Password update error:", error);
-            showStatus(error.message || "Could not update your password.");
-        } finally {
-            button.disabled = false;
-            buttonText.textContent = "Update Password";
-        }
-    });
+  $("change").addEventListener("submit", async e => {
+    e.preventDefault();
+    const password = $("newPassword").value, button = e.target.querySelector("button");
+    if (password.length < 8 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/\d/.test(password) || !/[^A-Za-z0-9]/.test(password))
+      return say("changeMsg", "Use 8+ characters with a capital letter, a small letter, a number and a symbol.");
+    if (password !== $("confirm").value) return say("changeMsg", "Passwords do not match.");
+    button.disabled = true; loader(true); say("changeMsg", "");
+    const { error } = await sb.auth.updateUser({ password });
+    loader(false);
+    if (error) { button.disabled = false; return say("changeMsg", error.message); }
+    sessionStorage.removeItem("bahceliaRecovery");
+    await sb.auth.signOut();
+    say("changeMsg", "Password updated. Please sign in with your new password.", true);
+    setTimeout(() => location.replace("login.html"), 1500);
+  });
 });

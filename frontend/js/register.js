@@ -16,20 +16,18 @@ document.addEventListener("DOMContentLoaded", () => {
         address: document.getElementById("address"),
         password: document.getElementById("password"),
         confirmPassword: document.getElementById("confirmPassword"),
-        otp: document.getElementById("otpCode"),
-        otpSection: document.getElementById("otpSection"),
         sendButton: document.getElementById("sendOtpButton"),
-        verifyButton: document.getElementById("verifyOtpButton"),
-        resendButton: document.getElementById("resendOtpButton"),
         status: document.getElementById("formStatus"),
         addressCounter: document.getElementById("addressCounter")
     };
 
     let busy = false;
-    let pendingEmail = "";
-    let otpSent = false;
-    let resendTimer = null;
-    let resendSeconds = 60;
+
+    // A code was already sent: details stay locked until it expires.
+    try {
+        const pending = JSON.parse(sessionStorage.getItem("bahceliaOtp"));
+        if (pending?.type === "signup" && Date.now() - pending.sent < 300000) return location.replace("verify.html");
+    } catch {}
 
     // Full-screen loading overlay
     const overlay = document.createElement("div");
@@ -105,11 +103,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 control.disabled = value;
             });
 
-        if (!value) {
-            fields.sendButton.disabled = otpSent;
-            fields.verifyButton.disabled = !otpSent;
-            fields.resendButton.disabled = !otpSent || resendSeconds > 0;
-        }
     }
 
     function showStatus(message, type = "info") {
@@ -124,8 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "phoneError",
             "addressError",
             "passwordError",
-            "confirmPasswordError",
-            "otpError"
+            "confirmPasswordError"
         ].forEach(id => {
             const element = document.getElementById(id);
             if (element) element.textContent = "";
@@ -186,56 +178,28 @@ document.addEventListener("DOMContentLoaded", () => {
         return valid;
     }
 
-    function startResendCooldown() {
-        clearInterval(resendTimer);
-
-        resendSeconds = 60;
-        fields.resendButton.disabled = true;
-        fields.resendButton.textContent = `Resend OTP (${resendSeconds}s)`;
-
-        resendTimer = setInterval(() => {
-            resendSeconds--;
-
-            if (resendSeconds <= 0) {
-                clearInterval(resendTimer);
-                fields.resendButton.disabled = false;
-                fields.resendButton.textContent = "Resend OTP";
-                return;
-            }
-
-            fields.resendButton.textContent =
-                `Resend OTP (${resendSeconds}s)`;
-        }, 1000);
-    }
-
     // Address character counter
     fields.address.addEventListener("input", () => {
         fields.addressCounter.textContent =
             `${fields.address.value.length}/250`;
     });
 
-    // Allow digits only in phone and OTP fields
+    // Digits only in the phone field
     fields.phone.addEventListener("input", () => {
         fields.phone.value = fields.phone.value.replace(/\D/g, "").slice(0, 10);
-    });
-
-    fields.otp.addEventListener("input", () => {
-        fields.otp.value = fields.otp.value.replace(/\D/g, "").slice(0, 6);
     });
 
     // Step 1: Create account and send signup OTP
     fields.form.addEventListener("submit", async event => {
         event.preventDefault();
 
-        if (busy || otpSent) return;
+        if (busy) return;
 
         clearErrors();
 
         const data = getRegistrationData();
 
         if (!validateRegistration(data)) return;
-
-        pendingEmail = data.email;
 
         setBusy(true, "Creating your account and sending verification code...");
 
@@ -275,32 +239,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
             }
 
-            otpSent = true;
-
-            fields.otpSection.hidden = false;
-
-            // Keep registration details locked after OTP is sent.
-            [
-                fields.fullName,
-                fields.email,
-                fields.countryCode,
-                fields.phone,
-                fields.address,
-                fields.password,
-                fields.confirmPassword
-            ].forEach(input => {
-                input.disabled = true;
-            });
-
-            fields.sendButton.hidden = true;
-            fields.otp.focus();
-
-            startResendCooldown();
-
-            showStatus(
-                "Verification code sent. Please check your email and enter the 6-digit code.",
-                "success"
-            );
+            sessionStorage.setItem("bahceliaOtp", JSON.stringify({ email: data.email, type: "signup", sent: Date.now() }));
+            location.replace("verify.html");
 
         } catch (error) {
             console.error("Registration error:", error);
@@ -314,99 +254,4 @@ document.addEventListener("DOMContentLoaded", () => {
             setBusy(false);
         }
     });
-
-    // Step 2: Verify OTP and automatically log in
-    fields.verifyButton.addEventListener("click", async () => {
-        if (busy || !otpSent) return;
-
-        clearErrors();
-
-        const token = fields.otp.value.trim();
-
-        if (!/^\d{6}$/.test(token)) {
-            showError("otpError", "Please enter the complete 6-digit code.");
-            return;
-        }
-
-        setBusy(true, "Verifying your email...");
-
-        try {
-            const { data, error } = await sb.auth.verifyOtp({
-                email: pendingEmail,
-                token,
-                type: "signup"
-            });
-
-            if (error) throw error;
-
-            if (!data.session || !data.user) {
-                throw new Error(
-                    "Email verified, but a login session was not created. Please log in."
-                );
-            }
-
-            showStatus(
-                "Your account is verified! Redirecting...",
-                "success"
-            );
-
-            clearInterval(resendTimer);
-
-            setTimeout(() => {
-                window.location.replace("index.html");
-            }, 1000);
-
-        } catch (error) {
-            console.error("OTP verification error:", error);
-
-            showError(
-                "otpError",
-                error.message || "Invalid or expired verification code."
-            );
-
-            showStatus(
-                "Verification failed. Please check the code and try again.",
-                "error"
-            );
-
-        } finally {
-            setBusy(false);
-        }
-    });
-
-    // Step 3: Resend signup OTP
-    fields.resendButton.addEventListener("click", async () => {
-        if (busy || !otpSent || resendSeconds > 0) return;
-
-        setBusy(true, "Sending a new verification code...");
-
-        try {
-            const { error } = await sb.auth.resend({
-                type: "signup",
-                email: pendingEmail
-            });
-
-            if (error) throw error;
-
-            startResendCooldown();
-
-            showStatus(
-                "A new verification code has been sent to your email.",
-                "success"
-            );
-
-        } catch (error) {
-            console.error("Resend OTP error:", error);
-
-            showStatus(
-                error.message || "Could not resend the code. Please try again.",
-                "error"
-            );
-
-        } finally {
-            setBusy(false);
-        }
-    });
-
-    console.log("Bahcelia password registration initialized.");
 });

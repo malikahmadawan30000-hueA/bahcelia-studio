@@ -9,15 +9,15 @@
 
 
 
-    <link rel="stylesheet" href="css/register.css?v=10">
+    <link rel="stylesheet" href="css/register.css?v=11">
 
     <script src="js/vendor/supabase.js" defer></script>
-    <script src="js/supabase-client.js?v=10" defer></script>
-    <script src="js/register.js?v=10" defer></script>
-<link rel="stylesheet" href="css/safe.css?v=10">
+    <script src="js/supabase-client.js?v=11" defer></script>
+    <script src="js/register.js?v=11" defer></script>
+<link rel="stylesheet" href="css/safe.css?v=11">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="css/loader.css?v=10">
-<script src="js/loader.js?v=10"></script>
+<link rel="stylesheet" href="css/loader.css?v=11">
+<script src="js/loader.js?v=11"></script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -37,7 +37,7 @@
 
     <main class="register-container">
 
-        <section class="garden-panel">
+        <section class="garden-panel" data-img="register">
             <div class="garden-content">
                 <span class="eyebrow">GROW SOMETHING BEAUTIFUL</span>
 
@@ -182,45 +182,6 @@
                     <button type="submit" class="register-button" id="sendOtpButton">
                         Create Account & Send OTP
                     </button>
-
-                    <div id="otpSection" hidden>
-
-                        <div class="form-group">
-                            <label for="otpCode">Email Verification Code</label>
-
-                            <input placeholder="Enter the code from your email"
-                                type="text"
-                                id="otpCode"
-                                maxlength="6"
-                                inputmode="numeric"
-                                autocomplete="one-time-code"
-                            >
-
-                            <small class="field-hint">
-                                Check your email for the 6-digit verification code.
-                            </small>
-
-                            <small class="error-message" id="otpError"></small>
-                        </div>
-
-                        <button
-                            type="button"
-                            class="register-button"
-                            id="verifyOtpButton"
-                        >
-                            Verify & Create Account
-                        </button>
-
-                        <button
-                            type="button"
-                            id="resendOtpButton"
-                            class="back-link"
-                            style="display:block;margin:15px auto 0;background:none;border:0;cursor:pointer;"
-                        >
-                            Resend OTP
-                        </button>
-
-                    </div>
 
                     <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
 

@@ -165,9 +165,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     error.message &&
                     error.message.toLowerCase().includes("email not confirmed")
                 ) {
-                    throw new Error(
-                        "Please verify your email address before signing in."
-                    );
+                    await sb.auth.resend({ type: "signup", email: enteredEmail });
+                    sessionStorage.setItem("bahceliaOtp", JSON.stringify({ email: enteredEmail, type: "signup", sent: Date.now() }));
+                    window.location.replace("verify.html");
+                    return;
                 }
 
                 throw error;
@@ -224,12 +225,9 @@ document.addEventListener("DOMContentLoaded", () => {
     forgot.textContent = "Forgot password?";
     forgot.style.cssText = "background:none;border:0;text-decoration:underline;cursor:pointer;padding:12px 0;font:inherit";
     form.append(forgot);
-    forgot.addEventListener("click", async () => {
-        if (!validateEmail()) return email.focus();
-        const { error } = await sb.auth.resetPasswordForEmail(email.value.trim().toLowerCase(), {
-            redirectTo: new URL("reset-password.html", location.href).href
-        });
-        showStatus(error ? error.message : "If this email is registered, a reset link has been sent.", error ? "error" : "success");
+    forgot.addEventListener("click", () => {
+        const value = email.value.trim();
+        location.href = "reset-password.html" + (value ? "?email=" + encodeURIComponent(value) : "");
     });
 
     console.log("Bahcelia email and password login initialized.");

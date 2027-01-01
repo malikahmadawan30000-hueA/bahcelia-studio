@@ -8,11 +8,8 @@
   // ---------- home ----------
   let slide = 0, timer;
   function home(d) {
-    const fallback = [
-      { image: "assets/hero1.webp", small: "assets/hero1-s.webp", title: "Plants for every room", text: "Fresh greenery for home and office.", link: "category.html?c=plants", button: "Shop plants" },
-      { image: "assets/hero2.webp", small: "assets/hero2-s.webp", title: "Pots that complete the look", text: "Ceramic, terracotta and custom pots.", link: "category.html?c=pots", button: "Shop pots" },
-      { image: "assets/hero3.webp", small: "assets/hero3-s.webp", title: "Keep them thriving", text: "Soil, tools and simple care tips.", link: "category.html?c=care", button: "Shop care" }];
-    const banners = d.settings.banners?.length ? d.settings.banners : fallback;
+    const visible = (d.settings.banners || []).filter(b => !b.hidden);
+    const banners = visible.length ? visible : B.BANNERS;
     slide = 0; clearInterval(timer);
     $("#side").innerHTML = d.categories.map(c => `<a href="category.html?c=${encodeURIComponent(c.slug)}">${esc(c.name)}</a>`).join("") + '<a href="shop.html">View all products →</a>';
     $("#slides").innerHTML = banners.map((b, i) => `<div class="slide ${i ? "" : "on"}"><picture>${b.small ? `<source media="(max-width:760px)" ${i ? "data-srcset" : "srcset"}="${esc(b.small)}">` : ""}<img ${i ? "data-src" : 'fetchpriority="high" src'}="${esc(b.image)}" alt="" width="1200" height="800"></picture><div><h2>${esc(b.title)}</h2><p>${esc(b.text)}</p><a class="btn hot" href="${esc(/^[a-z-]+\.html/.test(b.link) ? b.link : "shop.html")}">${esc(b.button || "Shop now")}</a></div></div>`).join("")
@@ -60,6 +57,7 @@
       const sort = $("#sort").value;
       if (sort === "low") list.sort((a, b) => a.price - b.price);
       if (sort === "high") list.sort((a, b) => b.price - a.price);
+      if (sort === "rated") list.sort((a, b) => (b.rating_avg || 0) - (a.rating_avg || 0) || (b.rating_count || 0) - (a.rating_count || 0));
       if (sort === "new") list.sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id);
       $("#count").textContent = `${list.length} item${list.length === 1 ? "" : "s"}`;
       $("#list").innerHTML = grid(list.slice(0, shownCount));
@@ -82,10 +80,11 @@
     const image = new URL(p.image_url || "assets/thumb/botanical.webp", location.origin + "/").href;
     seo({ title: p.name, description: p.description || `Buy ${p.name} online from Bahcelia Studio. Cash on delivery.`, image, path: `product.html?p=${encodeURIComponent(p.slug)}`,
       data: { "@context": "https://schema.org", "@type": "Product", name: p.name, image, description: p.description || p.name, category: cat?.name,
+        ...(p.rating_count ? { aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating_avg, reviewCount: p.rating_count } } : {}),
         offers: { "@type": "Offer", price: p.price, priceCurrency: "PKR", availability: `https://schema.org/${p.stock_quantity ? "InStock" : "OutOfStock"}` } } });
     $("#product").innerHTML = `<p class="muted"><a href="index.html">Home</a> / ${cat ? `<a href="category.html?c=${encodeURIComponent(cat.slug)}">${esc(cat.name)}</a> / ` : ""}${esc(p.name)}</p>
-      <div class="cols"><div class="shot">${off(p) ? `<span class="tag sale">${off(p)}% OFF</span>` : ""}<img class="pimg" src="${esc(p.image_url || "assets/thumb/botanical.webp")}" alt="${esc(p.name)}" width="480" height="480"></div>
-      <div class="box"><h1>${esc(p.name)}</h1>${priceHtml(p)}${off(p) ? `<p><span class="pill sale">${off(p)}% OFF · You save ${money(p.compare_at_price - p.price)}</span></p>` : ""}
+      <div class="cols"><div class="shot">${off(p) ? `<span class="tag sale">${off(p)}% OFF</span>` : ""}<img class="pimg" src="${esc(p.image_url || "assets/thumb/botanical.webp")}" alt="${esc(p.name)}" width="480" height="480">${p.gallery?.length ? `<div class="thumbs">${[p.image_url || "assets/thumb/botanical.webp", ...p.gallery].map((src, i) => `<button type="button" class="${i ? "" : "on"}" aria-label="Photo ${i + 1}"><img src="${esc(src)}" alt="" width="72" height="72"></button>`).join("")}</div>` : ""}</div>
+      <div class="box"><h1>${esc(p.name)}</h1>${B.stars(p.rating_avg, p.rating_count)}${priceHtml(p)}${off(p) ? `<p><span class="pill sale">${off(p)}% OFF · You save ${money(p.compare_at_price - p.price)}</span></p>` : ""}
       <p class="${p.stock_quantity ? "muted" : "err"}">${p.stock_quantity ? `In stock: ${p.stock_quantity}` : "Out of stock"}</p><p>${esc(p.description)}</p>
       <label>Quantity<input id="qty" type="number" min="1" max="${Math.min(20, p.stock_quantity)}" value="1" inputmode="numeric" style="max-width:110px;display:block"></label>
       <p><button class="btn" id="addOne" ${p.stock_quantity ? "" : "disabled"}>Add to cart</button> <button class="btn hot" id="buy" ${p.stock_quantity ? "" : "disabled"}>Buy now</button></p>
@@ -96,10 +95,53 @@
     B.store.set("bahceliaSeen", [p.id, ...seen.filter(id => id !== p.id)].slice(0, 8));
     const recent = seen.filter(id => id !== p.id).map(id => d.products.find(x => x.id === id)).filter(Boolean).slice(0, 5);
     $("#recent").innerHTML = recent.length ? `<div class="head"><h2>Recently viewed</h2></div><div class="grid">${grid(recent)}</div>` : "";
+    $$(".thumbs button").forEach(b => b.onclick = () => {
+      $(".pimg").src = $("img", b).src;
+      $$(".thumbs button").forEach(x => x.classList.toggle("on", x === b));
+    });
+    reviews(p);
     $("#addOne").onclick = () => B.add(p.id, qty());
     $("#buy").onclick = () => { B.add(p.id, qty()); location.href = "cart.html"; };
     const related = d.products.filter(x => x.category_id === p.category_id && x.id !== p.id).slice(0, 5);
     $("#related").innerHTML = related.length ? `<div class="head"><h2>You may also like</h2></div><div class="grid">${grid(related)}</div>` : "";
+  }
+
+  // ---------- reviews ----------
+  async function reviews(p) {
+    const me = await B.ready, box = $("#reviews");
+    const columns = "id,author_name,rating,comment,verified,admin_reply,created_at" + (me ? ",user_id,is_hidden" : "");
+    const { data: list, error } = await sb.from("product_reviews").select(columns).eq("product_id", p.id).order("created_at", { ascending: false }).limit(50);
+    if (error) { box.innerHTML = ""; return console.error(error); }
+    const mine = me && list.find(r => r.user_id === me.user.id);
+    const shown = list.filter(r => !r.is_hidden);
+    const row = r => `<article class="review"><div class="head"><b>${esc(r.author_name)}${r.verified ? ' <span class="pill">Verified buyer</span>' : ""}</b><span class="muted">${new Date(r.created_at).toLocaleDateString("en-PK")}</span></div>
+      <div class="stars"><i style="--r:${Number(r.rating)}">★★★★★</i></div><p>${esc(r.comment)}</p>${r.admin_reply ? `<p class="reply"><b>Bahcelia Studio:</b> ${esc(r.admin_reply)}</p>` : ""}</article>`;
+    const form = !me ? `<p><a class="btn alt" href="login.html">Sign in to write a review</a></p>`
+      : `<form class="form" id="review"><h3>${mine ? "Your review" : "Write a review"}</h3>${mine?.is_hidden ? '<p class="muted">Your review is currently hidden by the store.</p>' : ""}
+        <fieldset class="rate"><legend>Your rating</legend><div>${[5, 4, 3, 2, 1].map(n => `<input type="radio" name="rating" id="r${n}" value="${n}" ${mine?.rating === n ? "checked" : ""}><label for="r${n}" title="${n} stars">★<span>${n} stars</span></label>`).join("")}</div></fieldset>
+        <label>Comment<textarea name="comment" rows="3" maxlength="500" placeholder="How was the product?">${esc(mine?.comment)}</textarea></label>
+        <div><button class="btn">${mine ? "Update review" : "Post review"}</button>${mine ? ' <button type="button" class="link err" id="removeReview">Delete</button>' : ""}</div></form>`;
+    box.innerHTML = `<div class="box"><div class="head"><h2>Ratings and reviews</h2>${B.stars(p.rating_avg, p.rating_count)}</div>${shown.map(row).join("") || '<p class="muted">No reviews yet. Be the first.</p>'}${form}</div>`;
+    const done = async (result, message) => {
+      if (result.error) return toast("Could not save your review. Please try again.");
+      toast(message);
+      const fresh = await sb.from("products").select("rating_avg,rating_count").eq("id", p.id).maybeSingle();
+      if (fresh.data) Object.assign(p, fresh.data);
+      localStorage.removeItem("bahceliaCatalog");
+      reviews(p);
+    };
+    $("#review")?.addEventListener("submit", async e => {
+      e.preventDefault();
+      const f = new FormData(e.target), rating = Number(f.get("rating")), comment = f.get("comment").trim(), button = $("button", e.target);
+      if (!rating) return toast("Tap the stars to choose a rating.");
+      button.disabled = true;
+      await done(mine ? await sb.from("product_reviews").update({ rating, comment }).eq("id", mine.id)
+        : await sb.from("product_reviews").insert({ product_id: p.id, rating, comment }), "Thank you for your review!");
+      button.disabled = false;
+    });
+    $("#removeReview")?.addEventListener("click", async () => {
+      if (confirm("Delete your review?")) done(await sb.from("product_reviews").delete().eq("id", mine.id), "Review deleted");
+    });
   }
 
   function offers(d) {

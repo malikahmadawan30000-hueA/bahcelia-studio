@@ -1,0 +1,22 @@
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1c2b23;background:linear-gradient(160deg,#e9f2e6,#f7f5ef 55%,#dfeee0);display:flex;justify-content:center;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+main{width:min(420px,100%);padding:28px 0;margin:auto 0}
+.logo{display:block;width:max-content;margin:0 auto 16px;background:#fff;border-radius:10px;padding:8px 12px}.logo img{display:block;width:150px;height:auto}
+.card{background:#fff;border-radius:18px;padding:26px 22px;text-align:center;box-shadow:0 14px 40px #12372a1f;animation:rise .45s ease both}
+.icon{width:62px;height:62px;margin:0 auto 10px;border-radius:50%;background:#e7f1e4;display:grid;place-items:center;font-size:28px}
+h1{font-size:1.4rem;margin:0 0 6px;color:#12372a}p{margin:6px 0 14px;overflow-wrap:anywhere}
+label{display:block;text-align:left;font-weight:600;margin-bottom:12px}
+label input{display:block;width:100%;margin-top:4px;padding:12px;border:1px solid #c8d3c6;border-radius:10px;font:inherit;font-size:16px}
+label.check{font-weight:400}label.check input{display:inline;width:auto;margin:0 6px 0 0}
+.boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0 8px}
+.boxes input{width:100%;min-width:0;height:56px;text-align:center;font:700 24px system-ui,sans-serif;color:#12372a;border:2px solid #c8d3c6;border-radius:12px;background:#fbfdfa;padding:0}
+.boxes input:focus{outline:0;border-color:#1f7a45;box-shadow:0 0 0 3px #1f7a4533}
+.boxes input.filled{border-color:#1f7a45;background:#eef6ec}
+.boxes.bad{animation:shake .35s}.boxes.bad input{border-color:#b42318}
+.timer{font-weight:700;color:#1f7a45;margin:4px 0}.timer.out{color:#b42318}
+.msg{color:#b42318;min-height:1.6em;margin:4px 0 10px}.msg.ok{color:#1f7a45}
+.btn{width:100%;min-height:48px;border:0;border-radius:10px;background:#1f7a45;color:#fff;font:600 16px system-ui,sans-serif;cursor:pointer}.btn:disabled{opacity:.5;cursor:default}
+.link{background:none;border:0;padding:6px;font:inherit;color:#1f7a45;text-decoration:underline;cursor:pointer}.link:disabled{color:#7b877f;cursor:default;text-decoration:none}
+.small{font-size:13px;color:#5d6b63;margin:14px 0 0}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}

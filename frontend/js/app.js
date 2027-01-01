@@ -13,7 +13,11 @@ window.B = (() => {
   };
   const CAT_IMG = { plants: "indoor-plants", pots: "botanical", seeds: "gardening", custom: "modern-garden", bags: "open-garden", care: "plant-care" };
   const catImg = c => c.image_url || `assets/thumb/s-${CAT_IMG[c.slug] || "botanical"}.webp`;
-  const DEFAULTS = { support_email: "support@bahcelia.studio", shipping_fee: 250, announcement: "", phone: "", whatsapp: "+923037958066", zones: [], banners: [], instagram: "", facebook: "", tiktok: "", color_main: "#1f7a45", color_accent: "#c2410c", hide: [],
+  const BANNERS = [
+    { image: "assets/hero1.webp", small: "assets/hero1-s.webp", title: "Plants for every room", text: "Fresh greenery for home and office.", link: "category.html?c=plants", button: "Shop plants" },
+    { image: "assets/hero2.webp", small: "assets/hero2-s.webp", title: "Pots that complete the look", text: "Ceramic, terracotta and custom pots.", link: "category.html?c=pots", button: "Shop pots" },
+    { image: "assets/hero3.webp", small: "assets/hero3-s.webp", title: "Keep them thriving", text: "Soil, tools and simple care tips.", link: "category.html?c=care", button: "Shop care" }];
+  const DEFAULTS = { support_email: "support@bahcelia.studio", shipping_fee: 250, announcement: "", phone: "", whatsapp: "+923037958066", zones: [], banners: [], images: {}, instagram: "", facebook: "", tiktok: "", color_main: "#1f7a45", color_accent: "#c2410c", hide: [],
     content: {"tagline": "Where nature meets design.", "about_intro": "Bahcelia Studio is a plant and pottery studio. We bring together plants, pots, seeds and growing essentials, and design pieces that make homes, offices and celebrations feel alive.", "about_meaning": "Our name is inspired by the Turkish word “bahçe”, which means garden. “Bahçeli” describes a place that has a garden. That is the idea behind Bahcelia: bringing a little garden into every space.", "about_story": "Bahcelia began as a university project. We had to build a website and work on an innovation project, and instead of leaving it as an assignment, we decided to launch it as a real startup.", "gifts_intro": "Give something that keeps growing. Our wedding gift packs bring pots and greenery together as one complete present.", "gifts_decor": "Decorating a wedding or event? We make small, pretty customised pots for tables, entrances and guest favours, with names or a short message.", "perk1": "Cash on delivery | Pay when it arrives", "perk2": "Order tracking | From your account", "perk3": "Wedding gift packs | Custom made for you", "perk4": "Friendly support | Call or WhatsApp us"} };
   const text = (s, key) => s.content?.[key] ?? DEFAULTS.content[key];
 
@@ -31,11 +35,12 @@ window.B = (() => {
     if (!sb) throw new Error("Could not load the store. Check your connection and refresh.");
     const [c, p, s] = await Promise.all([
       sb.from("categories").select("id,name,slug,description,image_url").eq("is_active", true).order("display_order"),
-      sb.from("products").select("id,category_id,name,slug,description,price,compare_at_price,image_url,stock_quantity,delivery_fee,is_featured,created_at").eq("is_active", true).order("id"),
+      sb.from("products").select("id,category_id,name,slug,description,price,compare_at_price,image_url,stock_quantity,delivery_fee,is_featured,created_at,gallery,rating_avg,rating_count").eq("is_active", true).order("id"),
       sb.from("site_content").select("content_value").eq("content_key", "store").maybeSingle()
     ]);
     data = { at: Date.now(), categories: must(c), products: must(p), settings: { ...DEFAULTS, ...(s.data?.content_value || {}) } };
     store.set("bahceliaCatalog", data);
+    store.set("bahceliaImages", data.settings.images || {});
     return data;
   }
 
@@ -60,6 +65,8 @@ window.B = (() => {
   const off = p => Number(p.compare_at_price) > Number(p.price) ? Math.round((1 - p.price / p.compare_at_price) * 100) : 0;
   const priceHtml = p => `<div class="price">${money(p.price)}${off(p) ? ` <s>${money(p.compare_at_price)}</s>` : ""}</div>`;
 
+  const stars = (value, count) => count ? `<div class="stars" role="img" aria-label="${value} out of 5 stars"><i style="--r:${value}">★★★★★</i><small>${Number(value).toFixed(1)} (${count})</small></div>` : "";
+
   // ---------- SEO ----------
   function seo({ title, description, image, path, data: ld } = {}) {
     if (title) document.title = `${title} | Bahcelia Studio`;
@@ -79,7 +86,7 @@ window.B = (() => {
   const card = p => `<article class="card">${p.stock_quantity < 1 ? '<span class="tag">Sold out</span>' : off(p) ? `<span class="tag sale">${off(p)}% OFF</span>` : p.is_featured ? '<span class="tag">Featured</span>' : ""}
     <button class="heart" data-heart="${p.id}" aria-label="Save to wishlist" aria-pressed="${wishes().includes(p.id)}">${wishes().includes(p.id) ? "♥" : "♡"}</button>
     <a href="product.html?p=${encodeURIComponent(p.slug)}"><img src="${esc(p.image_url || "assets/thumb/botanical.webp")}" alt="${esc(p.name)}" width="480" height="480" loading="lazy" decoding="async"></a>
-    <div class="in"><h3><a href="product.html?p=${encodeURIComponent(p.slug)}">${esc(p.name)}</a></h3>${priceHtml(p)}
+    <div class="in"><h3><a href="product.html?p=${encodeURIComponent(p.slug)}">${esc(p.name)}</a></h3>${stars(p.rating_avg, p.rating_count)}${priceHtml(p)}
     <button class="btn sm" data-add="${p.id}" ${p.stock_quantity < 1 ? "disabled" : ""}>Add to cart</button></div></article>`;
 
   // ---------- session ----------
@@ -158,11 +165,11 @@ window.B = (() => {
     const paint = () => {
       const next = JSON.stringify([data.categories, data.products, data.settings]);
       if (next === shown) return;
-      shown = next; theme(); chrome(); render?.(data); counts();
+      shown = next; theme(); chrome(); render?.(data); counts(); applyImages(data.settings.images);
       if (!animated) { animated = true; reveal(); }
       loader(false);
     };
-    if (data) paint(); else chrome();
+    if (data) paint(); else { chrome(); applyImages(); }
     // Recent copy is reused, so browsing does not hit the database on every click.
     const recent = data && Date.now() - data.at < 60000;
     const fresh = (recent ? Promise.resolve() : load().then(paint)).catch(e => {
@@ -171,7 +178,7 @@ window.B = (() => {
       toast(data ? "Showing saved items. Could not refresh." : "Could not load products.");
       if (!data) $("main").insertAdjacentHTML("afterbegin", '<div class="box err">Could not load the store. Check your internet and <a href="" class="link">try again</a>.</div>');
     });
-    ready.then(u => u && chrome());
+    ready.then(u => { if (u) { chrome(); applyImages(data?.settings.images); } });
     return fresh;
   }
   function theme() {
@@ -180,5 +187,5 @@ window.B = (() => {
       if (/^#[0-9a-f]{6}$/i.test(value)) document.documentElement.style.setProperty(name, value);
   }
 
-  return { text, wa, off, priceHtml, seo, sb, $, $$, esc, money, param, store, toast, must, page, cart, setCart, add, card, wishes, catImg, ready, logout, chrome, DEFAULTS, URL: URL_, get data() { return data; }, get me() { return me; } };
+  return { BANNERS, stars, text, wa, off, priceHtml, seo, sb, $, $$, esc, money, param, store, toast, must, page, cart, setCart, add, card, wishes, catImg, ready, logout, chrome, DEFAULTS, URL: URL_, get data() { return data; }, get me() { return me; } };
 })();
